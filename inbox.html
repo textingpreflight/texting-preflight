@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inbox Preflight — SPF / DKIM / DMARC Check — will Gmail &amp; Yahoo accept your email?</title>
+<meta name="description" content="Free check of your domain's SPF, DKIM and DMARC records against the Gmail, Yahoo and Outlook sender requirements, with the specific fix for every problem found.">
+<style>
+  :root{
+    --paper:#f7f3ea; --paper2:#fffdf7; --ink:#22304a; --ink-soft:#4a5872;
+    --rule:#d9d2c0; --red:#b3402e; --green:#2e6b3e; --amber:#9a6a12;
+    --tape:rgba(232,220,170,.75);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:Georgia,'Times New Roman',serif;line-height:1.55;
+    background-image:repeating-linear-gradient(transparent,transparent 31px,rgba(120,130,160,.10) 32px);}
+  .wrap{max-width:880px;margin:0 auto;padding:28px 18px 70px}
+  header{position:relative;background:var(--paper2);border:1px solid var(--rule);
+    padding:26px 28px 20px;box-shadow:2px 3px 0 rgba(60,50,20,.12);transform:rotate(-.3deg)}
+  header::before{content:"";position:absolute;top:-13px;left:44%;width:110px;height:26px;
+    background:var(--tape);transform:rotate(-2deg);border-left:1px dashed rgba(0,0,0,.12);border-right:1px dashed rgba(0,0,0,.12)}
+  h1{font-size:1.9rem;line-height:1.2;margin:.1em 0 .35em;font-weight:700}
+  h1 .u{border-bottom:3px solid var(--red);padding-bottom:1px}
+  .lede{font-size:1.05rem;color:var(--ink-soft);margin:0 0 .6em}
+  .small{font-size:.88rem;color:var(--ink-soft)}
+  h2{font-size:1.25rem;margin:1.6em 0 .4em;border-bottom:2px solid var(--ink);padding-bottom:.15em}
+  h2 .no{color:var(--red);font-style:italic;margin-right:.35em}
+  fieldset{border:1px solid var(--rule);background:var(--paper2);margin:14px 0;padding:16px 18px 8px}
+  legend{font-weight:700;padding:0 6px}
+  label{display:block;margin:.85em 0 .25em;font-weight:700;font-size:.98rem}
+  label .hint{display:block;font-weight:400;color:var(--ink-soft);font-size:.87rem;margin-top:2px}
+  input[type=text],input[type=url],select,textarea{width:100%;padding:9px 10px;margin-top:4px;
+    border:1px solid #b9b09a;background:#fff;font:inherit;font-size:.97rem;color:var(--ink)}
+  textarea{min-height:84px;resize:vertical}
+  .checks label{font-weight:400;display:flex;gap:9px;align-items:flex-start;margin:.5em 0}
+  .checks input{margin-top:5px;width:17px;height:17px;accent-color:var(--ink)}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:640px){.row{grid-template-columns:1fr}h1{font-size:1.55rem}}
+  button{font:inherit;font-weight:700;cursor:pointer}
+  .run{background:var(--ink);color:#fff;border:2px solid var(--ink);padding:13px 26px;
+    font-size:1.05rem;box-shadow:3px 3px 0 rgba(60,50,20,.35)}
+  .run:hover{background:#31456b}
+  .run[disabled]{opacity:.55;cursor:wait}
+  .ghost{background:transparent;border:1px solid #b9b09a;padding:8px 14px;font-size:.9rem;margin-left:10px}
+  #results{margin-top:34px;display:none}
+  .scorecard{background:var(--paper2);border:1px solid var(--rule);padding:22px 26px;
+    box-shadow:2px 3px 0 rgba(60,50,20,.12);transform:rotate(.25deg)}
+  .score{font-size:3.2rem;font-weight:700;line-height:1}
+  .verdict{font-size:1.25rem;font-weight:700;margin:.2em 0}
+  .cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:16px 0 4px}
+  .cat{border:1px solid var(--rule);padding:10px 12px;background:#fff}
+  .cat b{display:block;font-size:.9rem}
+  .bar{height:8px;background:#e8e2d2;margin-top:7px}
+  .bar i{display:block;height:100%;background:var(--ink)}
+  .item{border-left:4px solid var(--rule);background:var(--paper2);padding:12px 16px;margin:10px 0}
+  .item.fail{border-left-color:var(--red)} .item.warn{border-left-color:var(--amber)} .item.pass{border-left-color:var(--green)}
+  .item.info{border-left-color:#8a94a8}
+  .item h3{margin:0 0 .25em;font-size:1.02rem}
+  .tag{font-family:ui-monospace,Menlo,monospace;font-size:.78rem;font-weight:700;letter-spacing:.04em;
+    padding:1px 7px;border:1px solid currentColor;border-radius:2px;vertical-align:2px;margin-right:8px}
+  .fail .tag{color:var(--red)} .warn .tag{color:var(--amber)} .pass .tag{color:var(--green)} .info .tag{color:var(--ink-soft)}
+  .code{font-family:ui-monospace,Menlo,monospace;font-size:.82rem;color:var(--ink-soft);word-break:break-all}
+  .item p{margin:.3em 0}
+  .fix{background:#fbf7ea;border:1px dashed #c9bd97;padding:9px 12px;margin-top:8px;font-size:.95rem}
+  .fix b{color:var(--red)}
+  .record{font-family:ui-monospace,Menlo,monospace;font-size:.84rem;background:#f3efe1;
+    border:1px solid var(--rule);padding:8px 11px;margin-top:8px;word-break:break-all;white-space:pre-wrap}
+  .cta{margin-top:26px;background:var(--ink);color:#f2eee2;padding:22px 26px;transform:rotate(-.25deg)}
+  .cta h2{border-color:#f2eee2;color:#fff;margin-top:0}
+  .cta a{color:#ffd98a}
+  footer{margin-top:44px;font-size:.86rem;color:var(--ink-soft);border-top:1px solid var(--rule);padding-top:14px}
+  @media print{.run,.ghost,.cta{display:none}body{background:#fff}}
+  .kitbox{margin-top:30px;background:var(--ink);color:#f2eee2;padding:24px 28px;transform:rotate(-.25deg);box-shadow:3px 4px 0 rgba(60,50,20,.25)}
+  .kitbox h2{border-color:#f2eee2;color:#fff;margin-top:0}
+  .kitbox a{color:#ffd98a}
+  .kitbox ul{margin:.5em 0 1em;padding-left:1.2em}
+  .buybtn{display:inline-block;background:#ffd98a;color:#22304a !important;font-weight:700;text-decoration:none;padding:12px 22px;border:2px solid #ffd98a;box-shadow:3px 3px 0 rgba(0,0,0,.35)}
+  .buybtn:hover{background:#ffe7b0}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="small" style="margin:0;letter-spacing:.12em;text-transform:uppercase">Free pre-flight check · reads your public DNS · about 2 minutes</p>
+  <h1>Will Gmail &amp; Yahoo <span class="u">accept your email</span>?</h1>
+<p class="brand">by <strong>Inbox Preflight</strong> · StackSprout Lab &nbsp;·&nbsp; Texting customers too? <a href="index.html">Run the free A2P 10DLC checker →</a></p>
+  <p class="lede">Since February 2024, Gmail and Yahoo require every sender to authenticate with SPF or DKIM — and bulk senders (about 5,000+ messages a day to personal Gmail accounts) need SPF <em>and</em> DKIM, a DMARC record, aligned domains and one-click unsubscribe. Outlook.com added similar rules in May 2025. Enter your domain and we’ll read its public SPF, DKIM and DMARC records and show you exactly what to fix.</p>
+  <p class="small">This page queries public DNS only (via Google Public DNS) and collects nothing — your answers never leave your browser. One honest limit: DKIM keys live under a “selector” name only your provider knows, so we probe the common ones (google, selector1/2, k1–k3, cka…). Finding none does <strong>not</strong> prove you have no DKIM — tell us your selector below if you know it. No score guarantees inbox placement.</p>
+</header>
+
+<form id="check" novalidate>
+
+<h2><span class="no">1.</span>Your sending domain</h2>
+<fieldset>
+  <div class="row">
+    <div>
+      <label>Domain you send email from
+        <span class="hint">The domain in your From address — e.g. yourbusiness.com. A full email address or website URL works too; we’ll trim it.</span>
+        <input type="text" id="domain" placeholder="e.g. brightpathdental.com" autocomplete="off" spellcheck="false">
+      </label>
+    </div>
+    <div>
+      <label>DKIM selector, if you know it <span style="font-weight:400">(optional)</span>
+        <span class="hint">Shown in your provider’s authentication screen, or in a sent message’s DKIM-Signature header as <code>s=</code>. Leave blank and we’ll probe the common ones.</span>
+        <input type="text" id="selector" placeholder="e.g. google" autocomplete="off" spellcheck="false">
+      </label>
+    </div>
+  </div>
+  <div class="checks">
+    <label style="font-weight:700">Which services send email as this domain? <span class="hint" style="font-weight:400">Tick everything that sends — mailbox, newsletter tool, invoicing, website forms, CRM… Forgotten senders are the usual cause of DMARC failures.</span></label>
+    <label><input type="checkbox" class="provider" value="google"> Google Workspace (Gmail for business)</label>
+    <label><input type="checkbox" class="provider" value="m365"> Microsoft 365 / Outlook</label>
+    <label><input type="checkbox" class="provider" value="mailchimp"> Mailchimp</label>
+    <label><input type="checkbox" class="provider" value="kit"> Kit (formerly ConvertKit)</label>
+    <label><input type="checkbox" class="provider" value="ses"> Amazon SES</label>
+    <label><input type="checkbox" class="provider" value="other"> Another email/newsletter/CRM service</label>
+    <label><input type="checkbox" class="provider" value="own"> Our own mail server / website server</label>
+    <label><input type="checkbox" class="provider" value="unsure"> Not sure</label>
+  </div>
+  <label>Have you turned DKIM signing on in those services?
+    <select id="dkimSetup">
+      <option value="yes">Yes — DKIM is set up / verified in each service</option>
+      <option value="some">In some of them, not all</option>
+      <option value="no">No / I don’t think so</option>
+      <option value="unsure">I don’t know what that means yet</option>
+    </select>
+  </label>
+</fieldset>
+
+<h2><span class="no">2.</span>How you send</h2>
+<fieldset>
+  <div class="row">
+    <div>
+      <label>Emails per day, roughly (all services combined)
+        <span class="hint">Gmail’s bulk-sender line is about 5,000/day to personal Gmail accounts; Yahoo and Outlook.com apply similar rules.</span>
+        <select id="volume">
+          <option value="low">Under 100</option>
+          <option value="mid">100 – 1,000</option>
+          <option value="high">1,000 – 5,000</option>
+          <option value="bulk">Over 5,000</option>
+          <option value="unsure">Not sure</option>
+        </select>
+      </label>
+    </div>
+    <div>
+      <label>The From address people see is…
+        <select id="alignment">
+          <option value="same">On this same domain (you@yourbusiness.com)</option>
+          <option value="subdomain">On a subdomain of it (news@send.yourbusiness.com)</option>
+          <option value="provider">On a provider/free domain (…@gmail.com, or the tool’s own domain)</option>
+          <option value="unsure">Not sure</option>
+        </select>
+      </label>
+    </div>
+  </div>
+  <div class="row">
+    <div>
+      <label>Unsubscribe on marketing/newsletter email
+        <select id="unsubscribe">
+          <option value="oneclick">One-click unsubscribe (the button Gmail/Yahoo show) plus a footer link</option>
+          <option value="footer">Footer unsubscribe link only</option>
+          <option value="none">No unsubscribe link</option>
+          <option value="transactional">We only send transactional email (receipts, reminders, replies)</option>
+          <option value="unsure">Not sure</option>
+        </select>
+      </label>
+    </div>
+    <div>
+      <label>Spam-complaint rate
+        <span class="hint">Gmail/Yahoo require under 0.3%, and recommend staying under 0.1%.</span>
+        <select id="spamRate">
+          <option value="low">We monitor it (e.g. Google Postmaster Tools) and it’s under 0.1%</option>
+          <option value="mid">Monitored, between 0.1% and 0.3%</option>
+          <option value="high">Over 0.3%, or Gmail has warned us</option>
+          <option value="unknown">We don’t monitor it</option>
+        </select>
+      </label>
+    </div>
+  </div>
+  <label>Where did your mailing list come from?
+    <select id="listSource">
+      <option value="permission">People signed up / are customers who agreed to hear from us</option>
+      <option value="old">Mostly old contacts — not emailed in a long time</option>
+      <option value="purchased">Purchased, rented, scraped, or “partner” lists</option>
+      <option value="none">No mailing list — everyday business email only</option>
+    </select>
+  </label>
+</fieldset>
+
+<p style="margin-top:26px">
+  <button type="submit" class="run" id="runBtn">Check my domain →</button>
+  <button type="button" class="ghost" id="example">See a worked example</button>
+</p>
+<p class="small" id="status" aria-live="polite"></p>
+</form>
+
+<section id="results" aria-live="polite"></section>
+
+
+<section class="kitbox" id="fix-kit">
+  <h2>Inbox Preflight — the SPF / DKIM / DMARC fix kit</h2>
+  <p>By <strong>StackSprout Lab</strong>. The checker above tells you <em>what</em> is wrong. The fix kit walks you through fixing it once, correctly:</p>
+  <ul>
+    <li>Step-by-step SPF, DKIM and DMARC setup for Google Workspace, Microsoft 365, Mailchimp, Kit and Amazon SES</li>
+    <li>The safe DMARC ramp from <code>p=none</code> to <code>p=reject</code> without breaking your own mail</li>
+    <li>Alignment explained, with copy-paste record templates</li>
+    <li>A troubleshooting decoder for “why is this in spam / DMARC fail / permerror”</li>
+  </ul>
+  <p><a class="buybtn" href="https://checkout.dodopayments.com/buy/pdt_0NvLXES7N0HHo0n0kJuuZ?quantity=1">Get the fix kit — $29 →</a></p>
+  <p class="small" style="color:#cfd6e4">One-time $29 via Dodo Payments. Honest note: no kit can guarantee inbox placement — authentication is necessary, not sufficient. List quality, complaints, content and engagement still decide the spam folder. This is practical setup help, not legal advice.</p>
+  <p class="small" style="color:#cfd6e4">Sending business texts as well? <a href="index.html">Check your A2P 10DLC readiness free →</a></p>
+</section>
+
+<footer>
+  <p>Built from the published Gmail, Yahoo and Outlook.com sender requirements (in force since February 2024, Outlook.com from May 2025), checked January 2027. Requirements change — the mailbox providers’ current documentation wins. This check reads public DNS and scores your answers; it cannot see inside your email accounts, prove a DKIM key doesn’t exist under an unprobed selector, or guarantee inbox placement. Authentication is necessary, not sufficient: list quality, content and engagement still decide the spam folder.</p>
+</footer>
+</div>
+
+<script id="logic">
+"use strict";
+/* Pure parsing + scoring logic — no DOM, no network — so it can be unit-tested
+   in Node with sample DNS-over-HTTPS responses. The browser layer below does
+   the fetching and hands the JSON in here.
+   Input shape:
+     { domain, customSelector,
+       dns: { spf: <DoH json|null>, dmarc: <DoH json|null>,
+              dkim: { <selector>: <DoH json|null>, ... } },
+       answers: { providers:[], volume, alignment, unsubscribe, spamRate,
+                  listSource, dkimSetup } }
+   A null DNS value means "lookup failed" (network error), which is scored
+   differently from "lookup succeeded, no record". */
+var DKIM_SELECTORS = ["google","selector1","selector2","k1","k2","k3","cka","default","s1","s2","mail","dkim"];
+
+function normalizeDomain(raw){
+  var d = String(raw||"").trim().toLowerCase();
+  if(d.indexOf("@") > -1) d = d.split("@").pop();
+  d = d.replace(/^https?:\/\//,"").replace(/\/.*$/,"").replace(/:\d+$/,"");
+  d = d.replace(/^www\./,"").replace(/\.$/,"");
+  return d;
+}
+function isValidDomain(d){
+  return /^[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)+$/.test(d||"");
+}
+/* TXT answers arrive as quoted character-strings: "\"v=spf1 ...\"" or, for
+   long records, "\"chunk1\" \"chunk2\"". DNS joins the chunks with no space. */
+function extractTxt(doh){
+  if(!doh || !doh.Answer) return [];
+  var out = [];
+  doh.Answer.forEach(function(a){
+    if(a.type !== 16) return;
+    var data = String(a.data||"");
+    var chunks = data.match(/"([^"]*)"/g);
+    if(chunks) out.push(chunks.map(function(c){return c.slice(1,-1);}).join(""));
+    else out.push(data.trim());
+  });
+  return out;
+}
+function extractCname(doh){
+  if(!doh || !doh.Answer) return [];
+  return doh.Answer.filter(function(a){return a.type===5;})
+    .map(function(a){return String(a.data||"").replace(/\.$/,"");});
+}
+function parseSpfRecord(rec){
+  var parts = String(rec||"").trim().split(/\s+/).filter(Boolean);
+  var mechs = parts.slice(1);
+  var lookups = 0, all = null, includes = [], hasPtr = false, redirect = null;
+  mechs.forEach(function(m){
+    var low = m.toLowerCase();
+    if(/^(include:|a($|:)|mx($|:)|ptr($|:)|exists:|redirect=)/.test(low)) lookups++;
+    if(low.indexOf("include:")===0) includes.push(low.slice(8));
+    if(low.indexOf("redirect=")===0) redirect = low.slice(9);
+    if(/^ptr($|:)/.test(low)) hasPtr = true;
+    var am = low.match(/^([+\-~?])?all$/);
+    if(am) all = am[1] || "+";
+  });
+  return { valid: /^v=spf1(\s|$)/i.test(String(rec||"").trim()),
+           mechanisms: mechs, includes: includes, lookups: lookups,
+           all: all, hasPtr: hasPtr, redirect: redirect };
+}
+function parseDmarcRecord(rec){
+  var tags = {};
+  String(rec||"").split(";").forEach(function(part){
+    var i = part.indexOf("=");
+    if(i > 0) tags[part.slice(0,i).trim().toLowerCase()] = part.slice(i+1).trim();
+  });
+  return { valid: /^v=DMARC1\s*(;|$)/i.test(String(rec||"").trim()),
+           p: (tags.p||"").toLowerCase(), sp: (tags.sp||"").toLowerCase(),
+           pct: tags.pct===undefined ? 100 : parseInt(tags.pct,10),
+           rua: tags.rua||"", ruf: tags.ruf||"",
+           adkim: (tags.adkim||"r").toLowerCase(), aspf: (tags.aspf||"r").toLowerCase(),
+           tags: tags };
+}
+function estimateDkimBits(p){
+  var b64 = String(p||"").replace(/\s+/g,"");
+  if(!b64) return 0;
+  var bytes = Math.floor(b64.length * 3 / 4);
+  if(bytes < 120) return 512;
+  if(bytes < 230) return 1024;
+  if(bytes < 420) return 2048;
+  return 4096;
+}
+function parseDkimRecord(rec){
+  var tags = {};
+  String(rec||"").split(";").forEach(function(part){
+    var i = part.indexOf("=");
+    if(i > 0) tags[part.slice(0,i).trim().toLowerCase()] = part.slice(i+1).trim();
+  });
+  var p = (tags.p||"").replace(/\s+/g,"");
+  return { isDkim: /v=DKIM1/i.test(rec||"") || p.length > 0,
+           p: p, revoked: ("p" in tags) && p.length === 0,
+           testing: /(^|:)y($|:)/.test(tags.t||""),
+           bits: estimateDkimBits(p) };
+}
+
+function scoreAuth(input){
+  var items = [];
+  function add(cat,status,points,max,title,why,fix,record){
+    items.push({cat:cat,status:status,points:points,max:max,title:title,why:why,
+                fix:fix||"",record:record||""});
+  }
+  var domain = normalizeDomain(input.domain);
+  var dns = input.dns || {};
+  var v = input.answers || {};
+  var providers = v.providers || [];
+  var bulk = v.volume === "bulk";
+  var nearBulk = v.volume === "high";
+  var lookupFailed = false;
+
+  /* ================= SPF (25) ================= */
+  var spfRecs = [], spf = null;
+  if(dns.spf === null || dns.spf === undefined){
+    lookupFailed = true;
+    add("spf","warn",5,10,"Couldn’t check SPF (DNS lookup failed)",
+      "The DNS query didn’t complete, so this section is provisional — not a finding about your domain.",
+      "Check your connection and run the check again.");
+  } else {
+    spfRecs = extractTxt(dns.spf).filter(function(t){return /^v=spf1(\s|$)/i.test(t.trim());});
+    if(spfRecs.length === 0){
+      add("spf","fail",0,10,"No SPF record on "+domain,
+        "Since February 2024 every sender needs SPF or DKIM, and bulk senders need both. With no SPF record, receivers can’t verify which servers may send as you, and DMARC can only pass through DKIM.",
+        "Publish one TXT record at the root (@) listing every service that sends as you — e.g. v=spf1 include:_spf.google.com ~all for Google Workspace. The fix kit has the exact record for each provider.");
+    } else if(spfRecs.length > 1){
+      add("spf","fail",2,10,spfRecs.length+" SPF records found — that breaks SPF completely",
+        "A domain may have exactly one SPF record. Two or more cause a permanent error (permerror) and receivers treat SPF as failed, even though each record looks fine on its own.",
+        "Merge all the include: values into a single v=spf1 record and delete the extras. Keep one ~all or -all at the end.",
+        spfRecs.join("\n"));
+      spf = parseSpfRecord(spfRecs[0]);
+    } else {
+      spf = parseSpfRecord(spfRecs[0]);
+      add("spf","pass",10,10,"One SPF record published",
+        "Exactly one v=spf1 record — the shape receivers expect.", "", spfRecs[0]);
+    }
+  }
+
+  if(spf && spfRecs.length > 1){
+    add("spf","warn",3,7,"SPF ending can’t be evaluated until records are merged",
+      "With multiple records receivers stop at permerror before any ending is considered.",
+      "Merge into one record ending in ~all or -all, then re-check.");
+    add("spf","warn",2,4,"SPF lookup count can’t be evaluated until records are merged",
+      "Each record looks small on its own; the merged record is what must stay under 10 lookups.",
+      "Merge first, count second — and drop includes for services that don’t need a root include.");
+  } else if(spf){
+    if(spf.all === "-" || spf.all === "~")
+      add("spf","pass",7,7,"SPF ends in "+spf.all+"all",
+        (spf.all==="-" ? "Hard fail: unlisted servers are rejected outright." :
+         "Soft fail: unlisted servers are treated with suspicion. Google recommends ~all for Workspace; Microsoft recommends -all. Either passes the sender requirements."));
+    else if(spf.all === "+")
+      add("spf","fail",0,7,"SPF ends in +all — anyone may send as you",
+        "+all (or a bare “all”) authorises every server on the internet to send mail as your domain. It makes SPF meaningless and is a classic spoofing hole receivers penalise.",
+        "Change the ending to ~all (soft fail) or -all (hard fail) once every legitimate sender is listed.");
+    else if(spf.all === "?")
+      add("spf","warn",2,7,"SPF ends in ?all (neutral)",
+        "?all says “no opinion” about unlisted servers, which gives receivers almost nothing to work with and weakens DMARC alignment via SPF.",
+        "Move to ~all once you’ve confirmed every sender is listed, then consider -all.");
+    else if(spf.redirect)
+      add("spf","warn",3,7,"SPF uses redirect= instead of its own all mechanism",
+        "redirect hands your policy to another domain’s record. It works, but it hides your real senders and still counts toward the lookup limit.",
+        "Prefer listing your includes directly in one record ending in ~all or -all, so you can see and audit them.");
+    else
+      add("spf","warn",3,7,"SPF has no all mechanism",
+        "Without a closing ~all or -all, unlisted servers get a neutral result — receivers can’t tell spoofed mail from yours.",
+        "Add ~all at the end of the record (after confirming every sender is listed).");
+
+    if(spf.lookups > 10)
+      add("spf","fail",0,4,"SPF needs "+spf.lookups+" DNS lookups at the top level — over the limit of 10",
+        "SPF evaluation stops at 10 DNS lookups (include/a/mx/ptr/exists/redirect, including nested ones inside each include). Over the limit is a permerror: SPF fails for everyone, including your real mail.",
+        "Remove services you no longer use, drop a/mx/ptr mechanisms, and remember some providers (Mailchimp, Kit, SES) don’t need a root include at all. The kit’s decoder shows how to flatten safely.");
+    else if(spf.lookups >= 8)
+      add("spf","warn",2,4,"SPF uses "+spf.lookups+" top-level lookups — close to the limit of 10",
+        "Nested lookups inside each include count too, so you may already be at or over 10. One more service could tip SPF into permerror.",
+        "Audit the list: remove dead services and any include a provider doesn’t actually need on the root record.");
+    else
+      add("spf","pass",4,4,"SPF lookup count looks safe ("+spf.lookups+" at the top level)",
+        "Under the 10-lookup limit, with headroom for the nested lookups inside each include." +
+        (spf.hasPtr ? " Note: the ptr mechanism is slow and unreliable — receivers may ignore it." : ""));
+    if(spf.hasPtr && spf.lookups <= 10)
+      add("spf","info",0,0,"SPF contains a ptr mechanism",
+        "ptr is deprecated in practice: slow, often ignored, and it still costs a lookup. Replace it with include/ip4/ip6 entries for the servers it was meant to cover.");
+  } else if(spfRecs.length === 0 && dns.spf){
+    add("spf","fail",0,7,"No SPF ending to evaluate","There is no record, so there is no policy for unlisted servers.",
+      "Publish the record described above, ending in ~all.");
+    add("spf","fail",0,4,"No SPF mechanisms to count","Nothing authorises your sending services yet.",
+      "List each sending service as an include: in the single record.");
+  } else {
+    add("spf","warn",3,7,"SPF ending not checked","Lookup failed — provisional.","Re-run the check.");
+    add("spf","warn",2,4,"SPF lookups not checked","Lookup failed — provisional.","Re-run the check.");
+  }
+
+  /* Provider coverage in SPF */
+  var needsInclude = [];
+  if(providers.indexOf("google") > -1) needsInclude.push(["Google Workspace","_spf.google.com"]);
+  if(providers.indexOf("m365") > -1) needsInclude.push(["Microsoft 365","spf.protection.outlook.com"]);
+  if(dns.spf === null || dns.spf === undefined){
+    add("spf","warn",2,4,"SPF provider coverage not checked","Lookup failed — provisional.","Re-run the check.");
+  } else if(spfRecs.length > 1){
+    add("spf","warn",2,4,"SPF provider coverage can’t be confirmed until records are merged",
+      "The includes may all be present across the records, but receivers evaluate none of them while more than one record exists.",
+      "Merge every include into the single record.");
+  } else if(!spf){
+    add("spf","fail",0,4,"Your sending services aren’t authorised in SPF",
+      "Without a record, none of your services is listed.",
+      "Build the single record from every service that sends as you (kit chapter 1).");
+  } else if(providers.indexOf("unsure") > -1 || providers.length === 0){
+    add("spf","warn",2,4,"Can’t confirm SPF covers all your senders",
+      "You weren’t sure which services send as this domain. A missing sender is the most common cause of “SPF fail” on real mail.",
+      "List every tool that sends as you — mailbox, newsletter, invoicing, CRM, website forms — and check each is covered by SPF or DKIM.");
+  } else {
+    var missing = needsInclude.filter(function(n){return spf.includes.indexOf(n[1]) === -1;});
+    if(missing.length)
+      add("spf","fail",0,4,"SPF is missing "+missing.map(function(n){return n[0]+" (include:"+n[1]+")";}).join(" and "),
+        "You said this service sends as your domain, but its servers aren’t authorised in SPF, so that mail fails SPF and can only pass DMARC through DKIM.",
+        "Add the missing include: value(s) to your single SPF record, before the ~all/-all ending.");
+    else
+      add("spf","pass",4,4,"SPF covers the mailbox providers you listed",
+        "The expected include values are present." +
+        ((providers.indexOf("mailchimp")>-1||providers.indexOf("kit")>-1||providers.indexOf("ses")>-1) ?
+         " Mailchimp, Kit and SES send with their own envelope domain, so they need no root SPF include — their DMARC pass comes from DKIM (SES can align SPF via a custom MAIL FROM subdomain)." : ""));
+    if(providers.indexOf("ses") > -1 && spf.includes.indexOf("amazonses.com") > -1)
+      add("spf","info",0,0,"include:amazonses.com is on the root record",
+        "That include belongs on your SES custom MAIL FROM subdomain, not the root — on the root it authorises SES servers for your domain but aligns nothing, and costs a lookup. Harmless, but the kit shows the tidy setup.");
+    if(providers.indexOf("own") > -1 && !/(^|\s)(ip4:|ip6:|a($|\s|:)|mx($|\s|:))/.test(spfRecs[0]||""))
+      add("spf","warn",2,4,"Own mail server may not be covered by SPF",
+        "You send from your own server, but the record shows no ip4/ip6/a/mx mechanism that would authorise it.",
+        "Add ip4:/ip6: for your server’s sending address (preferred), or confirm an include covers it.");
+  }
+
+  /* ================= DKIM (25) ================= */
+  var dkimDns = dns.dkim || {};
+  var found = [];   // {selector, record|null, cname|null, parsed|null}
+  var dkimLookupFailed = false;
+  Object.keys(dkimDns).forEach(function(sel){
+    var doh = dkimDns[sel];
+    if(doh === null || doh === undefined){ dkimLookupFailed = true; return; }
+    var txts = extractTxt(doh);
+    var cnames = extractCname(doh);
+    var rec = null;
+    txts.forEach(function(t){ if(/v=DKIM1/i.test(t) || /(^|;)\s*p=/.test(t)) rec = t; });
+    if(rec) found.push({selector:sel, record:rec, cname:cnames[0]||null, parsed:parseDkimRecord(rec)});
+    else if(cnames.length) found.push({selector:sel, record:null, cname:cnames[0], parsed:null});
+  });
+  var custom = (input.customSelector||"").trim().toLowerCase();
+  var customFound = custom && found.some(function(f){return f.selector===custom;});
+  var revoked = found.filter(function(f){return f.parsed && f.parsed.revoked;});
+  var usable = found.filter(function(f){return !f.parsed || !f.parsed.revoked;});
+
+  if(usable.length){
+    add("dkim","pass",15,15,"DKIM key found ("+usable.map(function(f){return f.selector;}).join(", ")+")",
+      "A public key is published under selector(s) "+usable.map(function(f){return f.selector+"._domainkey."+domain;}).join(", ")+
+      ". That proves the DNS half exists — signing still has to be switched on inside each sending service.",
+      "", usable.map(function(f){return f.selector+"._domainkey → "+(f.record||("CNAME "+f.cname));}).join("\n"));
+  } else if(revoked.length){
+    add("dkim","fail",0,15,"DKIM key found but revoked (empty p=)",
+      "Selector "+revoked[0].selector+" publishes an empty key, which tells receivers the key is revoked. Mail signed with it fails DKIM.",
+      "Generate a fresh key in your provider, publish it (ideally under a new selector), and switch signing on.");
+  } else if(custom && !customFound){
+    add("dkim","fail",0,15,"No DKIM key at your selector “"+custom+"”",
+      "Nothing is published at "+custom+"._domainkey."+domain+". If that’s the selector your provider signs with, DKIM is failing on every message.",
+      "Copy the exact record name and value from your provider’s authentication screen into DNS — a common slip is publishing the full hostname inside a panel that appends the domain again.");
+  } else if(v.dkimSetup === "no"){
+    add("dkim","fail",0,15,"DKIM isn’t set up",
+      "No key found under the common selectors, and you said signing isn’t turned on. Bulk senders must have DKIM; everyone else needs SPF or DKIM — and DKIM is the one that survives forwarding.",
+      "Turn DKIM on in each sending service and publish the records it gives you (kit chapter 1, per provider).");
+  } else if(!Object.keys(dkimDns).length || (dkimLookupFailed && Object.keys(dkimDns).every(function(k){return dkimDns[k]===null||dkimDns[k]===undefined;}))){
+    lookupFailed = true;
+    add("dkim","warn",7,15,"Couldn’t check DKIM (DNS lookup failed)",
+      "Provisional — the queries didn’t complete.","Re-run the check.");
+  } else {
+    add("dkim","warn",v.dkimSetup==="yes" ? 7 : 5,15,"No DKIM key found under the common selectors",
+      "We probed "+Object.keys(dkimDns).join(", ")+". Finding nothing does not prove DKIM is missing — your provider may sign with a different selector (Amazon SES uses random tokens, for example)." +
+      (v.dkimSetup==="yes" ? " You said signing is on, so this is likely just an unprobed selector." : ""),
+      "Send yourself a message and read the DKIM-Signature header (s= is the selector, d= should be your domain), or check each provider’s authentication screen. Re-run this check with your selector filled in.");
+  }
+
+  var best = null;
+  usable.forEach(function(f){ if(f.parsed && (!best || f.parsed.bits > best.parsed.bits)) best = f; });
+  if(best && best.parsed.bits >= 2048)
+    add("dkim","pass",6,6,"DKIM key is "+best.parsed.bits+"-bit",
+      "Meets the 1024-bit minimum in the sender requirements, at the recommended 2048-bit strength (estimated from the published key).");
+  else if(best && best.parsed.bits === 1024)
+    add("dkim","warn",4,6,"DKIM key is 1024-bit",
+      "That meets the minimum (keys must be at least 1024-bit), but 2048-bit is the current recommendation and some receivers weigh it.",
+      "Rotate to a 2048-bit key when your provider offers it — publish the new selector first, then switch signing over.");
+  else if(best)
+    add("dkim","fail",1,6,"DKIM key looks weaker than 1024-bit",
+      "Keys under 1024-bit fall below the sender requirements and may be treated as no DKIM at all.",
+      "Generate a 2048-bit key in your provider and publish it under a new selector.");
+  else if(usable.length)
+    add("dkim","warn",4,6,"DKIM key strength couldn’t be verified",
+      "The selector delegates by CNAME to your provider, which manages the key — normal for Microsoft 365, Mailchimp and Kit. We couldn’t read the key itself from here.",
+      "Confirm in the provider that the key is 2048-bit (Microsoft 365 and SES default to it).");
+  else if(v.dkimSetup === "no" || revoked.length || (custom && !customFound))
+    add("dkim","fail",0,6,"No DKIM key strength to assess","No usable key was found.",
+      "Set DKIM up with a 2048-bit key where offered.");
+  else
+    add("dkim","warn",2,6,"DKIM key strength unknown",
+      "No key was found under the probed selectors, so there is nothing to measure. If DKIM is on under another selector, confirm the key is at least 1024-bit (2048 recommended).",
+      "Re-run with your selector, or check the key length in your provider.");
+  if(usable.some(function(f){return f.parsed && f.parsed.testing;}))
+    add("dkim","warn",0,0,"A DKIM key is in testing mode (t=y)",
+      "Testing mode tells receivers not to treat failures strictly — fine while setting up, wrong to leave on.",
+      "Remove t=y from the record once signing is verified.");
+
+  var expectedSel = {google:["google"], m365:["selector1","selector2"],
+                     mailchimp:["k1","k2","k3"], kit:["cka","cka2"]};
+  var expProviders = Object.keys(expectedSel).filter(function(p){return providers.indexOf(p)>-1;});
+  if(!expProviders.length && !usable.length && v.dkimSetup === "no"){
+    add("dkim","warn",0,4,"No DKIM to cross-check",
+      "DKIM isn’t set up, so there is no selector to verify.",
+      "Turn DKIM on in each sending service first.");
+  } else if(!expProviders.length){
+    add("dkim","pass",4,4,"No standard selector to cross-check",
+      providers.indexOf("ses")>-1 ?
+        "Amazon SES signs with random-token selectors that can’t be probed — verify Easy DKIM shows “Successful” in the SES console instead." :
+        "Your listed services don’t use a predictable selector, so there’s nothing to cross-check here.");
+  } else {
+    var missingP = expProviders.filter(function(p){
+      return !expectedSel[p].some(function(s){return usable.some(function(f){return f.selector===s;});});
+    });
+    if(!missingP.length)
+      add("dkim","pass",4,4,"Expected DKIM selector(s) present for your providers",
+        "The selector each listed provider normally signs with is published.");
+    else
+      add("dkim","warn",1,4,"No DKIM key at the usual selector for: "+missingP.join(", "),
+        "These providers normally sign with a predictable selector ("+
+        missingP.map(function(p){return p+": "+expectedSel[p].join("/");}).join("; ")+
+        "). It may use a custom selector — but more often this means DKIM was never finished.",
+        "Open each provider’s authentication screen, publish exactly the records shown, and switch signing on. Then re-check with the selector filled in.");
+  }
+
+  if(providers.indexOf("ses") > -1 && expProviders.length)
+    add("dkim","info",0,0,"Amazon SES selectors can’t be probed",
+      "SES Easy DKIM uses random-token selectors, so this check can’t see them. Verify in the SES console that DKIM status is “Successful” for the identity — that, plus d="+domain+" on sent mail, is the proof.");
+
+  /* ================= DMARC (25) ================= */
+  var dmarcRecs = [], dmarc = null;
+  if(dns.dmarc === null || dns.dmarc === undefined){
+    lookupFailed = true;
+    add("dmarc","warn",5,10,"Couldn’t check DMARC (DNS lookup failed)",
+      "Provisional — the query didn’t complete.","Re-run the check.");
+    add("dmarc","warn",4,8,"DMARC policy not checked","Lookup failed — provisional.","Re-run the check.");
+    add("dmarc","warn",2,4,"DMARC reporting not checked","Lookup failed — provisional.","Re-run the check.");
+    add("dmarc","warn",2,3,"DMARC subdomain policy not checked","Lookup failed — provisional.","Re-run the check.");
+  } else {
+    dmarcRecs = extractTxt(dns.dmarc).filter(function(t){return /v=DMARC1/i.test(t);});
+    if(dmarcRecs.length === 0){
+      add("dmarc","fail",0,10,"No DMARC record",
+        "Bulk senders must publish DMARC (at least p=none) with the From domain aligned to SPF or DKIM. Without it you also get no reports telling you who is sending as you — or spoofing you.",
+        "Publish a TXT record at _dmarc."+domain+": v=DMARC1; p=none; rua=mailto:dmarc@"+domain+" — then follow the ramp-up plan in the kit before tightening.");
+      add("dmarc","fail",0,8,"No DMARC policy protecting the domain",
+        "Anyone can spoof your From address and receivers have no instruction to stop them.",
+        "Start at p=none with reporting, fix what the reports show, then move to quarantine and reject.");
+      add("dmarc","fail",0,4,"No DMARC aggregate reports",
+        "Without rua reporting you’re blind to authentication failures and spoofing attempts.",
+        "Add rua=mailto:dmarc@"+domain+" (a mailbox or a report-processing service) to the record.");
+      add("dmarc","fail",0,3,"Subdomains have no DMARC cover",
+        "A DMARC record on the root also covers subdomains (via sp, defaulting to p). With no record, neither is covered.",
+        "The root record you publish covers subdomains too — no separate record needed unless a subdomain sends differently.");
+    } else if(dmarcRecs.length > 1){
+      add("dmarc","fail",2,10,dmarcRecs.length+" DMARC records found — receivers ignore all of them",
+        "Exactly one DMARC record may exist at _dmarc. With two, receivers treat the domain as having no DMARC policy.",
+        "Keep one record — merge the tags you need into it — and delete the rest.",
+        dmarcRecs.join("\n"));
+      dmarc = parseDmarcRecord(dmarcRecs[0]);
+    } else {
+      dmarc = parseDmarcRecord(dmarcRecs[0]);
+      if(!dmarc.valid)
+        add("dmarc","fail",2,10,"DMARC record is malformed",
+          "The record must start with v=DMARC1 as the first tag, or receivers discard it.",
+          "Rewrite it starting exactly: v=DMARC1; p=none; rua=mailto:dmarc@"+domain, dmarcRecs[0]);
+      else
+        add("dmarc","pass",10,10,"One DMARC record published",
+          "A single, well-formed record at _dmarc."+domain+".", "", dmarcRecs[0]);
+    }
+    if(dmarc && dmarcRecs.length > 1){
+      add("dmarc","warn",3,8,"DMARC policy can’t be evaluated until records are merged",
+        "Receivers ignore every record while more than one exists, whatever the policies say.",
+        "Keep one record with the policy you intend, delete the rest, then re-check.");
+      add("dmarc","warn",2,4,"DMARC reporting can’t be confirmed until records are merged",
+        "Reports only flow from the single surviving record.","Merge, keeping rua= in the record you keep.");
+      add("dmarc","warn",1,3,"DMARC subdomain cover can’t be confirmed yet",
+        "Same reason: no record is in force while duplicates exist.","Merge into one record.");
+    } else if(dmarc && dmarcRecs.length >= 1){
+      if(dmarc.p === "reject")
+        add("dmarc","pass",dmarc.pct>=100?8:6,8,"DMARC policy is p=reject"+(dmarc.pct<100?" (pct="+dmarc.pct+")":""),
+          "The strongest setting: mail that fails alignment is rejected." +
+          (dmarc.pct<100 ? " But pct="+dmarc.pct+" means it only applies to "+dmarc.pct+"% of failing mail." : ""));
+      else if(dmarc.p === "quarantine")
+        add("dmarc","pass",dmarc.pct>=100?7:5,8,"DMARC policy is p=quarantine"+(dmarc.pct<100?" (pct="+dmarc.pct+")":""),
+          "Failing mail goes to spam/junk rather than the inbox. A solid end-state for many senders; p=reject is stronger once reports are clean." +
+          (dmarc.pct<100 ? " pct="+dmarc.pct+" leaves the rest unprotected." : ""));
+      else if(dmarc.p === "none")
+        add("dmarc","warn",3,8,"DMARC is p=none — monitoring only",
+          "p=none meets the bulk-sender minimum, but it asks receivers to do nothing with failing or spoofed mail. It’s a starting point, not protection.",
+          "Read the aggregate reports for 2–4 weeks, fix every legitimate sender that fails, then ramp: p=quarantine with pct steps, then p=reject (kit chapter 2).");
+      else
+        add("dmarc","fail",0,8,"DMARC policy value is missing or invalid (p="+ (dmarc.p||"∅") +")",
+          "The p tag must be none, quarantine or reject. Anything else and receivers discard the policy.",
+          "Set p=none to start (with rua reporting), then ramp up.");
+      if(dmarc.pct < 100 && (dmarc.p==="quarantine"||dmarc.p==="reject"))
+        add("dmarc","info",0,0,"DMARC pct="+dmarc.pct+" is a ramp step, not a destination",
+          "Partial pct is how you tighten safely. Once reports stay clean at each step, raise pct to 100 before moving to the next policy.");
+
+      if(dmarc.rua){
+        var ruaDomain = (dmarc.rua.match(/mailto:[^@\s;]+@([^>\s;,]+)/i)||[])[1] || "";
+        if(ruaDomain && ruaDomain.toLowerCase() !== domain &&
+           !domain.endsWith("."+ruaDomain.toLowerCase()) && !ruaDomain.toLowerCase().endsWith("."+domain))
+          add("dmarc","warn",3,4,"DMARC reports go to another domain ("+ruaDomain+")",
+            "That’s fine if it’s a reporting service you chose — but the receiving domain must publish an authorisation record ("+domain+"._report._dmarc."+ruaDomain+"), or reports are silently dropped.",
+            "Confirm the service gave you that authorisation record, or point rua at a mailbox on your own domain.");
+        else
+          add("dmarc","pass",4,4,"DMARC aggregate reporting is on",
+            "Reports go to "+dmarc.rua+". Read them — they list every source sending as you and whether it aligns.");
+      } else
+        add("dmarc","warn",1,4,"DMARC has no rua reporting address",
+          (dmarc.p==="none" ?
+            "p=none without rua is the worst of both: no protection and no visibility. You’ll never see the failures you need to fix before tightening." :
+            "Without aggregate reports you can’t see new senders, broken authentication, or spoofing attempts."),
+          "Add rua=mailto:dmarc@"+domain+" to the record (a dedicated mailbox or a DMARC report service — the raw XML is not human-readable).");
+
+      var spWeak = dmarc.sp && ((dmarc.p==="reject"&&dmarc.sp!=="reject") ||
+                                (dmarc.p==="quarantine"&&dmarc.sp==="none"));
+      if(spWeak)
+        add("dmarc","warn",1,3,"Subdomain policy (sp="+dmarc.sp+") is weaker than p="+dmarc.p,
+          "Spoofers simply move to a subdomain. Unless a subdomain genuinely sends differently, sp should match p.",
+          "Remove the sp tag (it then defaults to p) or set sp="+dmarc.p+".");
+      else if(dmarc.adkim==="s" || dmarc.aspf==="s")
+        add("dmarc","warn",2,3,"Strict alignment is switched on ("+(dmarc.adkim==="s"?"adkim=s":"")+(dmarc.adkim==="s"&&dmarc.aspf==="s"?" ":"")+(dmarc.aspf==="s"?"aspf=s":"")+")",
+          "Strict mode requires an exact domain match — subdomains no longer align. Deliberate for some senders, a self-inflicted failure for anyone sending from a subdomain.",
+          "Keep strict only if you’re certain nothing legitimate sends from a subdomain; otherwise use the relaxed default (remove the tag).");
+      else
+        add("dmarc","pass",3,3,"Subdomains covered, relaxed alignment",
+          "No weaker sp policy and no strict-alignment trap — subdomains align with the root domain, which is what most senders want.");
+    }
+  }
+
+  /* ================= Sending practice (25) ================= */
+  if(v.alignment === "same")
+    add("practice","pass",8,8,"From domain matches the authenticated domain",
+      "DMARC alignment is possible: the visible From domain is the one SPF/DKIM authenticate.");
+  else if(v.alignment === "subdomain")
+    add("practice","pass",7,8,"From address is on a subdomain",
+      "Fine under relaxed alignment (the default): a subdomain aligns with the root domain for DMARC. Just make sure that subdomain’s mail is DKIM-signed or SPF-covered.");
+  else if(v.alignment === "provider")
+    add("practice","fail",0,8,"From address is on a provider/free domain",
+      "If the visible From is @gmail.com or your tool’s domain, your own SPF/DKIM/DMARC can never align with it — and bulk rules require the From domain to align with SPF or DKIM. Gmail/Yahoo also reject bulk mail claiming to be from their own domains.",
+      "Verify your own domain in the sending tool and send from an address on it (you@"+domain+").");
+  else
+    add("practice","warn",3,8,"From-domain alignment unconfirmed",
+      "DMARC only passes when the visible From domain aligns with the SPF or DKIM domain. If a tool sends with its own From or envelope domain and no DKIM signing for yours, DMARC fails even with perfect records.",
+      "Send a test from each tool and check Authentication-Results: look for dmarc=pass and d="+domain+" in the DKIM signature.");
+
+  if(v.unsubscribe === "oneclick")
+    add("practice","pass",7,7,"One-click unsubscribe in place",
+      "Meets the bulk-sender requirement (List-Unsubscribe with one-click POST, honoured within 2 days) — assuming unsubscribes really are processed that fast.");
+  else if(v.unsubscribe === "footer")
+    add("practice", bulk?"warn":"pass", bulk?3:6,7,"Footer unsubscribe link only",
+      bulk ? "Bulk senders must support one-click unsubscribe (the button Gmail/Yahoo render), not just a footer link, and honour it within 2 days."
+           : "Acceptable at your volume, but one-click unsubscribe becomes mandatory if you cross into bulk sending — and it reduces spam complaints at any volume.",
+      bulk ? "Enable one-click unsubscribe in your sending tool (List-Unsubscribe + List-Unsubscribe-Post headers) and process opt-outs within 2 days." : "");
+  else if(v.unsubscribe === "none")
+    add("practice","fail",0,7,"No unsubscribe on marketing email",
+      "A missing unsubscribe is both a bulk-sender violation and the fastest route to spam complaints. People who can’t unsubscribe click “Report spam” instead.",
+      "Add a working unsubscribe to every marketing message — one-click headers plus a footer link — and honour it within 2 days.");
+  else if(v.unsubscribe === "transactional")
+    add("practice","pass",6,7,"Transactional email only",
+      "Receipts, reminders and replies don’t need an unsubscribe. The moment you add offers or a newsletter, one-click unsubscribe becomes part of the bulk rules.");
+  else
+    add("practice","warn",3,7,"Unsubscribe setup unconfirmed",
+      "Bulk marketing mail must carry one-click unsubscribe honoured within 2 days.",
+      "Check a recent campaign’s headers for List-Unsubscribe and List-Unsubscribe-Post, or your tool’s settings.");
+
+  if(v.spamRate === "low")
+    add("practice","pass",5,5,"Spam-complaint rate monitored and under 0.1%",
+      "Inside the recommended ceiling. Keep watching it — Gmail measures it per domain, and a bad send can move it fast.");
+  else if(v.spamRate === "mid")
+    add("practice","warn",3,5,"Spam-complaint rate is 0.1–0.3%",
+      "Under the 0.3% hard line, but above the 0.1% level Gmail/Yahoo recommend. You have little headroom for a bad campaign.",
+      "Tighten list hygiene: remove long-unengaged contacts, make unsubscribe obvious, and check which campaigns draw complaints.");
+  else if(v.spamRate === "high")
+    add("practice","fail",0,5,"Spam-complaint rate over 0.3%",
+      "Above the threshold Gmail/Yahoo set for all senders. At this level mail is filtered or rejected regardless of authentication.",
+      "Pause bulk sends, find the campaigns/lists driving complaints, remove unengaged and unpermissioned contacts, and rebuild gradually. Authentication alone won’t fix this.");
+  else
+    add("practice","warn",bulk?1:3,5,"Spam-complaint rate isn’t monitored",
+      "The limit is under 0.3% (aim under 0.1%), and Gmail reports your rate in Postmaster Tools. Unmonitored is how senders discover the limit by being blocked.",
+      "Register the domain in Google Postmaster Tools and check the spam rate after every campaign.");
+
+  if(v.listSource === "permission" || v.listSource === "none")
+    add("practice","pass",5,5,"Permission-based list",
+      "People who asked to hear from you are the foundation everything else stands on.");
+  else if(v.listSource === "old")
+    add("practice","warn",2,5,"List is mostly old contacts",
+      "Long-dormant lists produce bounces, spam-trap hits and complaints — the three fastest ways to lose inbox placement, authenticated or not.",
+      "Re-permission or sunset contacts who haven’t engaged in 6–12 months before mailing them again; warm up gradually.");
+  else if(v.listSource === "purchased")
+    add("practice","fail",0,5,"Purchased / rented / scraped list",
+      "Mailbox providers prohibit mailing purchased lists, and no SPF/DKIM/DMARC setup will make that mail welcome. Complaints and trap hits will sink the domain.",
+      "Stop mailing that list. Build permission-based signup instead — it’s slower and it’s the only version that works.");
+  else
+    add("practice","warn",3,5,"List source unconfirmed","Permission is the foundation of deliverability.",
+      "Only mail people who agreed to hear from you.");
+
+  if(bulk)
+    add("practice","info",0,0,"You count as a bulk sender",
+      "At 5,000+ messages/day you need all of it: SPF and DKIM, DMARC at least p=none, From-domain alignment, one-click unsubscribe honoured within 2 days, DKIM keys of 1024-bit or more, and a spam rate under 0.3%. Missing any one can mean rejection, not just the spam folder.");
+  else if(nearBulk)
+    add("practice","info",0,0,"You’re near the bulk-sender line",
+      "Gmail’s threshold is about 5,000/day to personal Gmail accounts (Yahoo and Outlook.com apply similar rules). A single big campaign can put you over it — set up as if you already were bulk.");
+  else
+    add("practice","info",0,0,"Every-sender rules still apply",
+      "Below bulk volume you still need SPF or DKIM, valid forward/reverse DNS for your sending servers (your provider handles this), and a spam rate under 0.3%. Setting up all three records now is cheaper than after a block.");
+
+  /* ---------- Totals ---------- */
+  var cats = {spf:{label:"SPF",got:0,max:0}, dkim:{label:"DKIM",got:0,max:0},
+              dmarc:{label:"DMARC",got:0,max:0}, practice:{label:"Sending practice",got:0,max:0}};
+  var total=0, max=0, fails=0, warns=0;
+  items.forEach(function(i){
+    cats[i.cat].got += i.points; cats[i.cat].max += i.max;
+    total += i.points; max += i.max;
+    if(i.status==="fail") fails++;
+    if(i.status==="warn" && i.max>0) warns++;
+  });
+  var pct = max ? Math.round(100*total/max) : 0;
+  var verdict, verdictLine;
+  if(fails===0 && pct>=90){ verdict="Authentication looks solid";
+    verdictLine="No blockers found in public DNS or your answers. Keep DMARC reporting on and re-check after any provider or DNS change — records drift."; }
+  else if(pct>=60){ verdict="Close — fix the blockers";
+    verdictLine="The bones are there, but the red items below are exactly what Gmail/Yahoo/Outlook filter or reject on. Fix those first."; }
+  else if(pct>=40){ verdict="At risk of the spam folder (or rejection)";
+    verdictLine="Several requirements are unmet. Work through the red items in order — most are one DNS record or one provider setting each."; }
+  else { verdict="Not authenticated — expect filtering";
+    verdictLine="Core records or practices are missing. Start with SPF and DKIM in each sending service, then DMARC at p=none with reporting."; }
+  if(lookupFailed) verdictLine += " (Some DNS lookups failed, so this score is provisional.)";
+  return {domain:domain, score:pct, total:total, max:max, fails:fails, warns:warns,
+          bulk:bulk, lookupFailed:lookupFailed, verdict:verdict, verdictLine:verdictLine,
+          cats:cats, items:items};
+}
+if(typeof module!=="undefined"&&module.exports){
+  module.exports={scoreAuth:scoreAuth, normalizeDomain:normalizeDomain, isValidDomain:isValidDomain,
+    extractTxt:extractTxt, extractCname:extractCname, parseSpfRecord:parseSpfRecord,
+    parseDmarcRecord:parseDmarcRecord, parseDkimRecord:parseDkimRecord,
+    estimateDkimBits:estimateDkimBits, DKIM_SELECTORS:DKIM_SELECTORS};
+}
+</script>
+
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id);};
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+  function collect(){
+    return {providers:Array.prototype.map.call(document.querySelectorAll(".provider:checked"),function(c){return c.value;}),
+      volume:$("volume").value, alignment:$("alignment").value, unsubscribe:$("unsubscribe").value,
+      spamRate:$("spamRate").value, listSource:$("listSource").value, dkimSetup:$("dkimSetup").value};
+  }
+  function doh(name){
+    var url="https://dns.google/resolve?name="+encodeURIComponent(name)+"&type=TXT";
+    return fetch(url,{headers:{"Accept":"application/dns-json"}})
+      .then(function(r){ if(!r.ok) throw new Error("HTTP "+r.status); return r.json(); })
+      .catch(function(){ return null; });
+  }
+  function render(r,note){
+    var order={fail:0,warn:1,pass:2,info:3};
+    var items=r.items.slice().sort(function(a,b){return order[a.status]-order[b.status];});
+    var html='<div class="scorecard"><div class="score">'+r.score+'<span style="font-size:1.4rem">/100</span></div>'
+      +'<p class="verdict">'+esc(r.verdict)+' — '+esc(r.domain)+'</p><p style="margin:.2em 0">'+esc(r.verdictLine)+'</p>'
+      +'<p class="small">'+r.fails+' blocker(s) · '+r.warns+' warning(s).'+(note?' '+esc(note):'')+'</p><div class="cats">';
+    Object.keys(r.cats).forEach(function(k){var c=r.cats[k];var p=c.max?Math.round(100*c.got/c.max):0;
+      html+='<div class="cat"><b>'+esc(c.label)+'</b>'+c.got+' / '+c.max+'<div class="bar"><i style="width:'+p+'%"></i></div></div>';});
+    html+='</div></div>';
+    items.forEach(function(i){
+      html+='<div class="item '+i.status+'"><h3><span class="tag">'+i.status.toUpperCase()+'</span>'+esc(i.title)+'</h3><p>'+esc(i.why)+'</p>'
+        +(i.record?'<div class="record">'+esc(i.record)+'</div>':'')
+        +(i.fix?'<div class="fix"><b>Fix:</b> '+esc(i.fix)+'</div>':'')+'</div>';
+    });
+    html+='<div class="cta"><h2>Want the step-by-step fixes?</h2>'
+      +'<p>The fix kit walks through SPF, DKIM and DMARC for Google Workspace, Microsoft 365, Mailchimp, Kit and Amazon SES — exact records, the safe DMARC ramp from p=none to p=reject, alignment explained, and a decoder for “why is this in spam / DMARC fail / permerror”. <a href="https://checkout.dodopayments.com/buy/pdt_0NvLXES7N0HHo0n0kJuuZ?quantity=1">Get the fix kit — $29 →</a></p>'
+      +'<p class="small" style="color:#cfd6e4">One-time $29. No inbox placement is guaranteed — anyone who promises that is guessing with your domain.</p></div>';
+    var el=$("results");el.innerHTML=html;el.style.display="block";
+    el.scrollIntoView({behavior:"smooth",block:"start"});
+  }
+  $("check").addEventListener("submit",function(e){
+    e.preventDefault();
+    var domain=normalizeDomain($("domain").value);
+    if(!isValidDomain(domain)){
+      $("status").textContent="Please enter a valid domain, e.g. yourbusiness.com";
+      $("domain").focus(); return;
+    }
+    var custom=$("selector").value.trim().toLowerCase();
+    var selectors=DKIM_SELECTORS.slice();
+    if(custom && selectors.indexOf(custom)===-1) selectors.push(custom);
+    var btn=$("runBtn"); btn.disabled=true; btn.textContent="Reading public DNS…";
+    $("status").textContent="Querying SPF, DMARC and "+selectors.length+" common DKIM selectors for "+domain+"…";
+    var jobs=[doh(domain), doh("_dmarc."+domain)].concat(
+      selectors.map(function(s){return doh(s+"._domainkey."+domain);}));
+    Promise.all(jobs).then(function(res){
+      var dkim={};
+      selectors.forEach(function(s,i){ dkim[s]=res[2+i]; });
+      var r=scoreAuth({domain:domain, customSelector:custom,
+        dns:{spf:res[0], dmarc:res[1], dkim:dkim}, answers:collect()});
+      btn.disabled=false; btn.textContent="Check my domain →";
+      $("status").textContent="";
+      render(r,"Records read live from public DNS just now; answers are yours.");
+    });
+  });
+  $("example").addEventListener("click",function(){
+    /* Worked example from sample DNS data — no network, clearly labelled. */
+    function txt(){return {Answer:Array.prototype.map.call(arguments,function(d){return {type:16,data:'"'+d+'"'};})};}
+    var key2048="v=DKIM1; k=rsa; p="+new Array(393).join("A");
+    var r=scoreAuth({domain:"brightpathdental.com", customSelector:"",
+      dns:{ spf:txt("v=spf1 include:_spf.google.com include:servers.mcsv.net ~all"),
+            dmarc:txt("v=DMARC1; p=none"),
+            dkim:{google:txt(key2048), selector1:{Answer:[]}, selector2:{Answer:[]},
+                  k1:{Answer:[]}, k2:{Answer:[]}, k3:{Answer:[]}, cka:{Answer:[]},
+                  "default":{Answer:[]}, s1:{Answer:[]}, s2:{Answer:[]}, mail:{Answer:[]}, dkim:{Answer:[]}} },
+      answers:{providers:["google","mailchimp"], volume:"mid", alignment:"same",
+               unsubscribe:"footer", spamRate:"unknown", listSource:"permission", dkimSetup:"some"}});
+    render(r,"Worked example with sample records (a dental practice on Google Workspace + Mailchimp, DMARC stuck at p=none with no reporting) — not a live lookup.");
+  });
+})();
+</script>
+</body>
+</html>

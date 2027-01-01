@@ -1,13 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- PLACEHOLDER BASE URL: replace https://USERNAME.github.io/REPO/ with the real
-     GitHub Pages base URL (including trailing slash) before publishing.
-     Sitemaps require absolute URLs; the HTML pages themselves use relative links
-     and work from any subpath unchanged. Also update the Sitemap line in robots.txt. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://USERNAME.github.io/REPO/</loc></url>
-  <url><loc>https://USERNAME.github.io/REPO/errors/30909.html</loc></url>
-  <url><loc>https://USERNAME.github.io/REPO/errors/30886.html</loc></url>
-  <url><loc>https://USERNAME.github.io/REPO/errors/30908.html</loc></url>
-  <url><loc>https://USERNAME.github.io/REPO/errors/30905.html</loc></url>
-  <url><loc>https://USERNAME.github.io/REPO/errors/30910.html</loc></url>
+  <url><loc>https://textingpreflight.github.io/texting-preflight/</loc></url>
+  <url><loc>https://textingpreflight.github.io/texting-preflight/inbox.html</loc></url>
+  <url><loc>https://textingpreflight.github.io/texting-preflight/errors/30909.html</loc></url>
+  <url><loc>https://textingpreflight.github.io/texting-preflight/errors/30886.html</loc></url>
+  <url><loc>https://textingpreflight.github.io/texting-preflight/errors/30908.html</loc></url>
+  <url><loc>https://textingpreflight.github.io/texting-preflight/errors/30905.html</loc></url>
+  <url><loc>https://textingpreflight.github.io/texting-preflight/errors/30910.html</loc></url>
 </urlset>

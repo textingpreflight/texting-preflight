@@ -1,6 +1,4 @@
-# PLACEHOLDER: replace https://USERNAME.github.io/REPO/ below with the real
-# GitHub Pages base URL before publishing (same replacement as sitemap.xml).
 User-agent: *
 Allow: /
 
-Sitemap: https://USERNAME.github.io/REPO/sitemap.xml
+Sitemap: https://textingpreflight.github.io/texting-preflight/sitemap.xml
