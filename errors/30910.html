@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twilio Error 30910 — Campaign Must Be in English: How to Fix It — Texting Preflight</title>
+<meta name="description" content="Error 30910 means your A2P 10DLC campaign description, message flow, or samples are not in English. Non-English samples need English translations alongside — exact fix steps and checklist.">
+<style>
+  :root{--paper:#f7f3ea;--paper2:#fffdf7;--ink:#22304a;--ink-soft:#4a5872;--rule:#d9d2c0;--red:#b3402e;--green:#2e6b3e;--amber:#9a6a12;--tape:rgba(232,220,170,.75)}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:Georgia,'Times New Roman',serif;line-height:1.6;background-image:repeating-linear-gradient(transparent,transparent 31px,rgba(120,130,160,.10) 32px)}
+  .wrap{max-width:820px;margin:0 auto;padding:28px 18px 70px}
+  .crumb{font-size:.9rem;margin:0 0 14px}
+  .crumb a{color:var(--ink)}
+  header{position:relative;background:var(--paper2);border:1px solid var(--rule);padding:26px 28px 20px;box-shadow:2px 3px 0 rgba(60,50,20,.12);transform:rotate(-.3deg)}
+  header::before{content:"";position:absolute;top:-13px;left:44%;width:110px;height:26px;background:var(--tape);transform:rotate(-2deg);border-left:1px dashed rgba(0,0,0,.12);border-right:1px dashed rgba(0,0,0,.12)}
+  .kicker{font-size:.88rem;color:var(--ink-soft);margin:0;letter-spacing:.12em;text-transform:uppercase}
+  h1{font-size:1.85rem;line-height:1.2;margin:.25em 0 .35em}
+  h1 .u{border-bottom:3px solid var(--red);padding-bottom:1px}
+  .lede{font-size:1.06rem;color:var(--ink-soft);margin:0 0 .5em}
+  .small{font-size:.88rem;color:var(--ink-soft)}
+  h2{font-size:1.25rem;margin:1.7em 0 .4em;border-bottom:2px solid var(--ink);padding-bottom:.15em}
+  h2 .no{color:var(--red);font-style:italic;margin-right:.35em}
+  .note{background:#fbf7ea;border:1px dashed #c9bd97;padding:12px 16px;margin:16px 0}
+  .note b{color:var(--red)}
+  .good{background:#f2f7ee;border:1px dashed #9db98f;padding:12px 16px;margin:16px 0}
+  ol li,ul li{margin:.45em 0}
+  .checklist{list-style:none;padding-left:0;background:var(--paper2);border:1px solid var(--rule);padding:16px 20px;box-shadow:2px 2px 0 rgba(60,50,20,.10)}
+  .checklist li{padding-left:1.7em;position:relative;margin:.55em 0}
+  .checklist li::before{content:"☐";position:absolute;left:0;color:var(--red);font-weight:700}
+  code{font-family:ui-monospace,Menlo,monospace;font-size:.92em;background:#efe9d8;padding:1px 5px}
+  .cta{margin-top:30px;background:var(--ink);color:#f2eee2;padding:22px 26px;transform:rotate(-.25deg);box-shadow:3px 4px 0 rgba(60,50,20,.25)}
+  .cta h2{border-color:#f2eee2;color:#fff;margin-top:0}
+  .cta a{color:#ffd98a}
+  .buybtn{display:inline-block;background:#ffd98a;color:#22304a !important;font-weight:700;text-decoration:none;padding:11px 20px;border:2px solid #ffd98a;box-shadow:3px 3px 0 rgba(0,0,0,.35)}
+  .other{margin-top:28px;background:var(--paper2);border:1px solid var(--rule);padding:16px 20px}
+  .other ul{margin:.4em 0;padding-left:1.2em}
+  .other a{color:var(--ink)}
+  footer{margin-top:40px;font-size:.86rem;color:var(--ink-soft);border-top:1px solid var(--rule);padding-top:14px}
+  @media(max-width:640px){h1{font-size:1.5rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<p class="crumb"><a href="../index.html">← Texting Preflight — free A2P 10DLC readiness check</a></p>
+
+<header>
+  <p class="kicker">A2P 10DLC rejection guide · Error 30910</p>
+  <h1>Error 30910: campaign text must be <span class="u">in English</span></h1>
+  <p class="lede">In plain English: part of your campaign submission — the description, the message flow, or the sample messages — is not in English, so the reviewer cannot assess it. Non-English samples are allowed, but only with English translations alongside them.</p>
+  <p class="small">By <strong>Texting Preflight</strong> · StackSprout Lab. Plain-English help based on published carrier/registry requirements — not legal or TCPA advice.</p>
+</header>
+
+<h2><span class="no">1.</span>What 30910 actually means</h2>
+<p>Carrier and registry reviewers work in English. The campaign description and message flow (call-to-action) must be written in English, and sample messages must either be in English or carry an English translation next to each non-English sample.</p>
+  <p>This is not a ban on texting customers in another language. It is a reviewability rule: the reviewer must be able to read exactly what you declared and what you will send.</p>
+
+<h2><span class="no">2.</span>Why reviewers flag it</h2>
+<ul>
+    <li><strong>Description or message flow in another language</strong> — even partly, such as a quoted opt-in disclosure with no translation.</li>
+    <li><strong>Samples only in another language</strong>, with no English version for the reviewer to check against the use case.</li>
+    <li><strong>Translation that does not match.</strong> The English version says something different from the message customers will actually receive.</li>
+    <li><strong>Mixed fields.</strong> English description but a non-English flow (or the reverse) — every field is checked.</li>
+  </ul>
+
+<h2><span class="no">3.</span>The exact fix</h2>
+<ol>
+    <li><strong>Translate the campaign description into English</strong> — full sentences naming who sends, who receives, what, why, and how they opted in.</li>
+    <li><strong>Translate the message flow into English</strong>, step by step for every opt-in method. If the live consent wording is in another language, quote it and give its English translation right after it.</li>
+    <li><strong>Pair every non-English sample with its English translation</strong> alongside it, so the reviewer can verify the real message matches the declared use case. Keep the business name, [bracketed] variables, and STOP/opt-out language visible in both versions.</li>
+    <li><strong>Keep translations faithful.</strong> Same offer, same terms, same opt-out — a softened translation that hides promotional content creates a mismatch problem instead.</li>
+    <li><strong>Re-read all three fields</strong> (description, flow, samples) for any remaining untranslated passage before resubmitting.</li>
+  </ol>
+  <div class="note"><b>Example shape for a sample:</b> “[Sample in the language customers receive] (English translation: [same message in English, with STOP language])”. The customer still gets their language; the reviewer gets a readable copy.</div>
+
+<h2><span class="no">4.</span>Before you resubmit — checklist</h2>
+<ul class="checklist">
+    <li>Campaign description is fully in English and specific (who / who / what / why / opt-in source).</li>
+    <li>Message flow is fully in English, with any quoted consent wording translated.</li>
+    <li>Every non-English sample has a faithful English translation alongside it.</li>
+    <li>Business name, variables, and STOP/opt-out language appear in the samples as customers will see them.</li>
+    <li>Translations match the real messages — no softened or missing content.</li>
+    <li>Every other code on the rejection is fixed before resubmitting.</li>
+</ul>
+<p class="small">Each resubmission is a new vetting fee (about $15 on Twilio) and a new review round of up to about five business days, so fix every code on your rejection in one pass. Edit and resubmit the same campaign rather than deleting and recreating it, unless the use case itself must change.</p>
+
+<section class="cta">
+  <h2>Want the exact wording, not just the explanation?</h2>
+  <p>The <strong>Texting Preflight fix kit</strong> by StackSprout Lab has copy-paste privacy clauses, opt-in checkbox text, campaign descriptions, message flows, and sample messages by use case, plus a decoder for every common rejection code — so you fix each item once, correctly.</p>
+  <p><a class="buybtn" href="https://checkout.dodopayments.com/buy/pdt_0NvLRVE6mYCSpePASFgQj?quantity=1">Get the fix kit — $29 →</a></p>
+  <p class="small" style="color:#cfd6e4">One-time $29 via Dodo Payments. Honest note: no kit can guarantee approval — the final call is always the carrier/registry reviewer’s.</p>
+  <p>Not sure what else might bounce? <a href="../index.html">Run the free readiness checker first →</a></p>
+</section>
+
+<nav class="other" aria-label="Other rejection codes">
+  <h2 style="margin-top:0;border:none;font-size:1.1rem">Other rejection codes</h2>
+  <ul>
+      <li><a href="30909.html">Error 30909 — Call-to-action / message flow unverifiable</a></li>
+      <li><a href="30886.html">Error 30886 — Campaign description too vague or mismatched</a></li>
+      <li><a href="30908.html">Error 30908 — No compliant privacy policy</a></li>
+      <li><a href="30905.html">Error 30905 — Campaign review still pending</a></li>
+      <li><a href="../index.html">Free A2P 10DLC readiness checker</a></li>
+  </ul>
+</nav>
+
+<footer>
+  <p class="small">Source: <a href="https://www.twilio.com/docs/api/errors/30910">Twilio error 30910 documentation</a>. Other providers surface the same underlying reason in their own words.</p>
+  <p>Built from published requirements of The Campaign Registry, US carriers/CTIA guidance, and provider docs, checked January 2027. Requirements and fees change — your messaging provider’s current docs win. No score, guide, or kit guarantees approval. If you send marketing texts, consent rules under the TCPA and state law apply on top of carrier registration.</p>
+</footer>
+</div>
+</body>
+</html>
