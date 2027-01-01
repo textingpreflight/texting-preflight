@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gmail &amp; Yahoo Sender Requirements 2027 — SPF, DKIM &amp; DMARC in Plain English — Texting Preflight</title>
+<meta name="description" content="Gmail and Yahoo require SPF or DKIM from every sender, and SPF + DKIM + DMARC with alignment and one-click unsubscribe from bulk senders. Plain-English guide with a pre-campaign checklist.">
+<link rel="canonical" href="https://textingpreflight.github.io/texting-preflight/blog/gmail-yahoo-sender-requirements-2027.html">
+<style>
+  :root{--paper:#f7f3ea;--paper2:#fffdf7;--ink:#22304a;--ink-soft:#4a5872;--rule:#d9d2c0;--red:#b3402e;--green:#2e6b3e;--amber:#9a6a12;--tape:rgba(232,220,170,.75)}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:Georgia,'Times New Roman',serif;line-height:1.6;background-image:repeating-linear-gradient(transparent,transparent 31px,rgba(120,130,160,.10) 32px)}
+  .wrap{max-width:820px;margin:0 auto;padding:28px 18px 70px}
+  .crumb{font-size:.9rem;margin:0 0 14px}
+  .crumb a{color:var(--ink)}
+  header{position:relative;background:var(--paper2);border:1px solid var(--rule);padding:26px 28px 20px;box-shadow:2px 3px 0 rgba(60,50,20,.12);transform:rotate(-.3deg)}
+  header::before{content:"";position:absolute;top:-13px;left:44%;width:110px;height:26px;background:var(--tape);transform:rotate(-2deg);border-left:1px dashed rgba(0,0,0,.12);border-right:1px dashed rgba(0,0,0,.12)}
+  .kicker{font-size:.88rem;color:var(--ink-soft);margin:0;letter-spacing:.12em;text-transform:uppercase}
+  h1{font-size:1.85rem;line-height:1.2;margin:.25em 0 .35em}
+  h1 .u{border-bottom:3px solid var(--red);padding-bottom:1px}
+  .lede{font-size:1.06rem;color:var(--ink-soft);margin:0 0 .5em}
+  .small{font-size:.88rem;color:var(--ink-soft)}
+  h2{font-size:1.25rem;margin:1.7em 0 .4em;border-bottom:2px solid var(--ink);padding-bottom:.15em}
+  h2 .no{color:var(--red);font-style:italic;margin-right:.35em}
+  .note{background:#fbf7ea;border:1px dashed #c9bd97;padding:12px 16px;margin:16px 0}
+  .note b{color:var(--red)}
+  .good{background:#f2f7ee;border:1px dashed #9db98f;padding:12px 16px;margin:16px 0}
+  ol li,ul li{margin:.45em 0}
+  .checklist{list-style:none;padding-left:0;background:var(--paper2);border:1px solid var(--rule);padding:16px 20px;box-shadow:2px 2px 0 rgba(60,50,20,.10)}
+  .checklist li{padding-left:1.7em;position:relative;margin:.55em 0}
+  .checklist li::before{content:"☐";position:absolute;left:0;color:var(--red);font-weight:700}
+  code{font-family:ui-monospace,Menlo,monospace;font-size:.92em;background:#efe9d8;padding:1px 5px}
+  .cta{margin-top:30px;background:var(--ink);color:#f2eee2;padding:22px 26px;transform:rotate(-.25deg);box-shadow:3px 4px 0 rgba(60,50,20,.25)}
+  .cta h2{border-color:#f2eee2;color:#fff;margin-top:0}
+  .cta a{color:#ffd98a}
+  .buybtn{display:inline-block;background:#ffd98a;color:#22304a !important;font-weight:700;text-decoration:none;padding:11px 20px;border:2px solid #ffd98a;box-shadow:3px 3px 0 rgba(0,0,0,.35)}
+  .other{margin-top:28px;background:var(--paper2);border:1px solid var(--rule);padding:16px 20px}
+  .other ul{margin:.4em 0;padding-left:1.2em}
+  .other a{color:var(--ink)}
+  footer{margin-top:40px;font-size:.86rem;color:var(--ink-soft);border-top:1px solid var(--rule);padding-top:14px}
+  @media(max-width:640px){h1{font-size:1.5rem}}
+</style>
+
+</head>
+<body>
+<div class="wrap">
+<p class="crumb"><a href="../index.html">← Texting Preflight — free A2P 10DLC readiness check</a> · <a href="index.html">Blog</a></p>
+
+<header>
+  <p class="kicker">Email deliverability · SPF · DKIM · DMARC · January 2027</p>
+  <h1>Gmail &amp; Yahoo sender requirements, in <span class="u">plain English</span></h1>
+  <p class="lede">Since February 2024, Gmail and Yahoo have enforced a common set of rules on everyone who sends email to their users — and Microsoft’s Outlook.com joined in for high-volume senders in May 2025. The rules are not complicated, but they are unforgiving: get authentication wrong and your mail is refused or quietly filed as spam. Here is what each requirement actually means, who it applies to, and how to check your own domain in two minutes.</p>
+  <p class="small">Disclosure: we built the free checker linked on this page, and the fix kit mentioned at the end is a paid product ($29). No score or setup can guarantee inbox placement — that is always the receiving provider’s call.</p>
+</header>
+
+<h2><span class="no">1.</span>Who counts as a “bulk sender”?</h2>
+<p>Google draws the line with a number: send close to 5,000 messages or more within 24 hours to personal Gmail accounts and you are a bulk sender, with the stricter rules below. Yahoo publishes bulk-sender rules without naming a volume threshold, and Outlook.com uses the same roughly-5,000-a-day line for its consumer domains. Below bulk volume you are not exempt — a baseline set of rules applies to every sender. And if you send newsletters, receipts and reminders from several tools, your volumes add up faster than you think. The safe move for any business domain is simply to meet the bulk standard; it is a one-time DNS setup, not an ongoing chore.</p>
+
+<h2><span class="no">2.</span>The baseline: every sender, every volume</h2>
+<ul>
+  <li><strong>SPF or DKIM.</strong> At least one of the two must authenticate your mail. Unauthenticated mail to Gmail can be refused outright (error 550 5.7.26).</li>
+  <li><strong>Valid forward and reverse DNS.</strong> Your sending IP needs a PTR record pointing to a hostname, and that hostname must resolve back to the same IP. Your email provider normally handles this; it bites people running their own mail server.</li>
+  <li><strong>TLS encryption</strong> on the connection to Gmail and Yahoo.</li>
+  <li><strong>Spam rate below 0.3%.</strong> That is the share of recipients who mark your mail as spam, as measured in Google Postmaster Tools (Yahoo measures on mail delivered to the inbox, so figures differ slightly). Google’s own guidance is to stay below 0.1% and never reach 0.3%.</li>
+</ul>
+
+<h2><span class="no">3.</span>SPF: who is allowed to send as you</h2>
+<p>SPF is a single TXT record on your domain listing the servers allowed to send mail for it. Three mistakes account for most SPF failures. First, <strong>two SPF records</strong> — you added one for your mailbox provider and another for your newsletter tool, and now both are invalid (a “permerror”). You get exactly one SPF record; merge the senders into it. Second, <strong>too many DNS lookups</strong>: SPF allows at most 10, and every <code>include:</code> costs one. Third, a record ending in <code>+all</code>, which tells the world anyone may send as you and defeats the purpose. A healthy record ends in <code>~all</code> (soft fail) or <code>-all</code> (hard fail).</p>
+
+<h2><span class="no">4.</span>DKIM: a signature on every message</h2>
+<p>DKIM adds a cryptographic signature to each outgoing message, verified against a public key published in your DNS. The setup is per sending service: your mailbox (Google Workspace or Microsoft 365), your newsletter tool, your invoicing app, your website’s contact form — <em>every</em> service that sends as your domain needs DKIM switched on, with its own selector record. The forgotten sender is the classic failure: marketing mail is signed, but invoices from the accounting tool are not, and DMARC fails on exactly the mail customers need. Keys must be at least 1024-bit for Gmail; 2048-bit is recommended where your provider supports it.</p>
+
+<h2><span class="no">5.</span>DMARC: the policy that ties it together</h2>
+<p>Bulk senders must publish a DMARC record at <code>_dmarc.yourdomain.com</code>. The good news: a policy of <code>p=none</code> meets the minimum at Gmail, Yahoo and Outlook.com. That setting only monitors — it asks receivers to send you aggregate reports (<code>rua=</code>) showing who is sending as your domain and whether SPF/DKIM pass. Start there, read the reports for a few weeks, fix any legitimate sender that is failing, then ramp up to <code>p=quarantine</code> and eventually <code>p=reject</code>. Jumping straight to reject before every sender is aligned is how businesses block their own invoices.</p>
+<p>DMARC also introduces <strong>alignment</strong>: the domain in the visible From header must align with the SPF domain or the DKIM domain (relaxed alignment — same organisational domain — is accepted). Sending as <code>you@yourbusiness.com</code> through a tool that authenticates as the tool’s own domain breaks alignment even when SPF and DKIM individually “pass”. This is why custom-domain authentication inside each sending tool matters.</p>
+
+<h2><span class="no">6.</span>One-click unsubscribe and the spam-rate ceiling</h2>
+<p>Marketing and subscribed mail from bulk senders must support one-click unsubscribe: the <code>List-Unsubscribe</code> header with an HTTPS link, plus <code>List-Unsubscribe-Post: List-Unsubscribe=One-Click</code> (RFC 8058), alongside a clearly visible unsubscribe link in the message body. Unsubscribes must be honoured within two days. Most reputable newsletter platforms add these headers automatically — check yours does, especially if you send through a CRM or a home-grown script. And keep an eye on Postmaster Tools: a spam rate at or above 0.3% does not just hurt placement, it removes eligibility for Gmail’s mitigation until you stay below the line for seven consecutive days.</p>
+
+<h2><span class="no">7.</span>Check your domain before your next campaign</h2>
+<ul class="checklist">
+  <li>Exactly one SPF record, ending <code>~all</code> or <code>-all</code>, under 10 DNS lookups</li>
+  <li>DKIM signing on in every service that sends as your domain — mailbox, newsletter, invoicing, website forms</li>
+  <li>DMARC record published (start <code>p=none</code> with <code>rua=</code> reporting, then ramp up)</li>
+  <li>From domain aligns with SPF or DKIM domain</li>
+  <li>One-click unsubscribe headers on marketing mail, honoured within two days</li>
+  <li>Spam rate below 0.1% in Postmaster Tools, never reaching 0.3%</li>
+</ul>
+<p>Our <a href="../inbox.html">free Inbox Preflight checker</a> reads your domain’s public DNS — SPF, DMARC and common DKIM selectors — and shows exactly which of these is missing, in about two minutes. It collects nothing. Texting customers as well? The companion <a href="../index.html">A2P 10DLC readiness checker</a> covers the carrier-registration side, and our <a href="a2p-10dlc-rejected-fix-checklist.html">rejection fix checklist</a> walks through a bounced campaign step by step.</p>
+
+<section class="cta">
+  <h2>Want the setup done in the right order?</h2>
+  <p>The <strong>Inbox Preflight fix kit</strong> by StackSprout Lab walks through SPF, DKIM and DMARC setup for Google Workspace, Microsoft 365, Mailchimp, Kit and Amazon SES, includes a week-by-week DMARC ramp-up plan from <code>p=none</code> to <code>p=reject</code>, alignment templates, and a troubleshooting decoder for the failures above.</p>
+  <p><a class="buybtn" href="https://checkout.dodopayments.com/buy/pdt_0NvLXES7N0HHo0n0kJuuZ?quantity=1">Get the fix kit — $29 →</a></p>
+  <p class="small" style="color:#cfd6e4">One-time $29 via Dodo Payments, 14-day refund. Honest note: authentication gets you through the door; no kit can guarantee inbox placement.</p>
+</section>
+
+<div class="other">
+  <strong>Keep reading</strong>
+  <ul>
+    <li><a href="../inbox.html">Free SPF / DKIM / DMARC checker</a></li>
+    <li><a href="a2p-10dlc-rejected-fix-checklist.html">A2P 10DLC rejected? The complete fix checklist</a></li>
+    <li><a href="../index.html">Free A2P 10DLC readiness checker</a> · <a href="../errors/30909.html">Error 30909 explained</a></li>
+  </ul>
+</div>
+
+<footer>
+  <p>Requirements summarised from Gmail, Yahoo and Outlook.com sender guidance as reported in current deliverability references, checked January 2027 — see sources below. Providers update thresholds and enforcement; their own documentation wins. Practical setup help only, not legal advice.</p>
+  <p>Sources: <a href="https://email-validation.org/guides/gmail-yahoo-sender-requirements/">Gmail and Yahoo Sender Requirements Explained</a> · <a href="https://verifyngn.com/blog/gmail-yahoo-bulk-sender-requirements">Gmail and Yahoo bulk sender rules: the checklist</a> · <a href="https://marketful.com/how-to-improve-email-deliverability">Email deliverability 2027 checklist</a></p>
+</footer>
+</div>
+</body>
+</html>
