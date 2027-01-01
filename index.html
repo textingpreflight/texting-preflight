@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Texting Preflight — A2P 10DLC Readiness Check — will your texting registration pass review?</title>
+<meta name="description" content="Free A2P 10DLC readiness check plus plain-English fixes for rejection errors 30909, 30886, 30908, 30905 and 30910. See what carrier reviewers reject, before you pay the vetting fee again.">
+<style>
+  :root{
+    --paper:#f7f3ea; --paper2:#fffdf7; --ink:#22304a; --ink-soft:#4a5872;
+    --rule:#d9d2c0; --red:#b3402e; --green:#2e6b3e; --amber:#9a6a12;
+    --tape:rgba(232,220,170,.75);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:Georgia,'Times New Roman',serif;line-height:1.55;
+    background-image:repeating-linear-gradient(transparent,transparent 31px,rgba(120,130,160,.10) 32px);}
+  .wrap{max-width:880px;margin:0 auto;padding:28px 18px 70px}
+  header{position:relative;background:var(--paper2);border:1px solid var(--rule);
+    padding:26px 28px 20px;box-shadow:2px 3px 0 rgba(60,50,20,.12);transform:rotate(-.3deg)}
+  header::before{content:"";position:absolute;top:-13px;left:44%;width:110px;height:26px;
+    background:var(--tape);transform:rotate(-2deg);border-left:1px dashed rgba(0,0,0,.12);border-right:1px dashed rgba(0,0,0,.12)}
+  h1{font-size:1.9rem;line-height:1.2;margin:.1em 0 .35em;font-weight:700}
+  h1 .u{border-bottom:3px solid var(--red);padding-bottom:1px}
+  .lede{font-size:1.05rem;color:var(--ink-soft);margin:0 0 .6em}
+  .small{font-size:.88rem;color:var(--ink-soft)}
+  h2{font-size:1.25rem;margin:1.6em 0 .4em;border-bottom:2px solid var(--ink);padding-bottom:.15em}
+  h2 .no{color:var(--red);font-style:italic;margin-right:.35em}
+  fieldset{border:1px solid var(--rule);background:var(--paper2);margin:14px 0;padding:16px 18px 8px}
+  legend{font-weight:700;padding:0 6px}
+  label{display:block;margin:.85em 0 .25em;font-weight:700;font-size:.98rem}
+  label .hint{display:block;font-weight:400;color:var(--ink-soft);font-size:.87rem;margin-top:2px}
+  input[type=text],input[type=url],select,textarea{width:100%;padding:9px 10px;margin-top:4px;
+    border:1px solid #b9b09a;background:#fff;font:inherit;font-size:.97rem;color:var(--ink)}
+  textarea{min-height:84px;resize:vertical}
+  .checks label{font-weight:400;display:flex;gap:9px;align-items:flex-start;margin:.5em 0}
+  .checks input{margin-top:5px;width:17px;height:17px;accent-color:var(--ink)}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:640px){.row{grid-template-columns:1fr}h1{font-size:1.55rem}}
+  button{font:inherit;font-weight:700;cursor:pointer}
+  .run{background:var(--ink);color:#fff;border:2px solid var(--ink);padding:13px 26px;
+    font-size:1.05rem;box-shadow:3px 3px 0 rgba(60,50,20,.35)}
+  .run:hover{background:#31456b}
+  .ghost{background:transparent;border:1px solid #b9b09a;padding:8px 14px;font-size:.9rem;margin-left:10px}
+  #results{margin-top:34px;display:none}
+  .scorecard{background:var(--paper2);border:1px solid var(--rule);padding:22px 26px;
+    box-shadow:2px 3px 0 rgba(60,50,20,.12);transform:rotate(.25deg)}
+  .score{font-size:3.2rem;font-weight:700;line-height:1}
+  .verdict{font-size:1.25rem;font-weight:700;margin:.2em 0}
+  .cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:16px 0 4px}
+  .cat{border:1px solid var(--rule);padding:10px 12px;background:#fff}
+  .cat b{display:block;font-size:.9rem}
+  .bar{height:8px;background:#e8e2d2;margin-top:7px}
+  .bar i{display:block;height:100%;background:var(--ink)}
+  .item{border-left:4px solid var(--rule);background:var(--paper2);padding:12px 16px;margin:10px 0}
+  .item.fail{border-left-color:var(--red)} .item.warn{border-left-color:var(--amber)} .item.pass{border-left-color:var(--green)}
+  .item h3{margin:0 0 .25em;font-size:1.02rem}
+  .tag{font-family:ui-monospace,Menlo,monospace;font-size:.78rem;font-weight:700;letter-spacing:.04em;
+    padding:1px 7px;border:1px solid currentColor;border-radius:2px;vertical-align:2px;margin-right:8px}
+  .fail .tag{color:var(--red)} .warn .tag{color:var(--amber)} .pass .tag{color:var(--green)}
+  .code{font-family:ui-monospace,Menlo,monospace;font-size:.82rem;color:var(--ink-soft)}
+  .item p{margin:.3em 0}
+  .fix{background:#fbf7ea;border:1px dashed #c9bd97;padding:9px 12px;margin-top:8px;font-size:.95rem}
+  .fix b{color:var(--red)}
+  .cta{margin-top:26px;background:var(--ink);color:#f2eee2;padding:22px 26px;transform:rotate(-.25deg)}
+  .cta h2{border-color:#f2eee2;color:#fff;margin-top:0}
+  .cta a{color:#ffd98a}
+  footer{margin-top:44px;font-size:.86rem;color:var(--ink-soft);border-top:1px solid var(--rule);padding-top:14px}
+
+  .kitbox{margin-top:30px;background:var(--ink);color:#f2eee2;padding:24px 28px;transform:rotate(-.25deg);box-shadow:3px 4px 0 rgba(60,50,20,.25)}
+  .kitbox h2{border-color:#f2eee2;color:#fff;margin-top:0}
+  .kitbox a{color:#ffd98a}
+  .kitbox ul{margin:.5em 0 1em;padding-left:1.2em}
+  .buybtn{display:inline-block;background:#ffd98a;color:#22304a !important;font-weight:700;text-decoration:none;padding:12px 22px;border:2px solid #ffd98a;box-shadow:3px 3px 0 rgba(0,0,0,.35)}
+  .buybtn:hover{background:#ffe7b0}
+  .errgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:14px 0}
+  .errcard{background:var(--paper2);border:1px solid var(--rule);padding:14px 16px;box-shadow:2px 2px 0 rgba(60,50,20,.10)}
+  .errcard .code{font-family:ui-monospace,Menlo,monospace;font-weight:700;color:var(--red);font-size:1.05rem}
+  .errcard p{margin:.35em 0 .6em;font-size:.95rem;color:var(--ink-soft)}
+  .errcard a{color:var(--ink);font-weight:700}
+  @media print{.run,.ghost,.cta{display:none}body{background:#fff}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="small" style="margin:0;letter-spacing:.12em;text-transform:uppercase">Free pre-flight check · takes about 3 minutes</p>
+  <h1>Will your A2P 10DLC registration <span class="u">pass review</span>?</h1>
+<p class="brand">by <strong>Texting Preflight</strong> · StackSprout Lab</p>
+  <p class="lede">US carriers review every business that texts customers from a local number. A rejected campaign costs you another vetting fee (about $15 on Twilio) and up to five more business days. Answer honestly below and see the exact issues reviewers flag — before you submit.</p>
+  <p class="small">Nothing you type leaves this page. This is a readiness check based on published carrier/registry requirements — not legal or TCPA advice, and no score guarantees approval.</p>
+</header>
+
+<form id="check" novalidate>
+
+<h2><span class="no">1.</span>Your business (the “brand”)</h2>
+<fieldset>
+  <label>Business name customers know you by
+    <span class="hint">Used to check your sample messages name the business.</span>
+    <input type="text" id="bizName" placeholder="e.g. Brightpath Dental">
+  </label>
+  <div class="row">
+    <div>
+      <label>Business type
+        <select id="bizType">
+          <option value="llc">LLC / corporation / partnership</option>
+          <option value="sole">Sole proprietor (just me)</option>
+          <option value="nonprofit">Nonprofit</option>
+          <option value="gov">Government / public sector</option>
+          <option value="other">Other / not registered yet</option>
+        </select>
+      </label>
+    </div>
+    <div>
+      <label>EIN (federal tax ID) status
+        <select id="ein">
+          <option value="match">I have an EIN and the legal name matches my IRS letter exactly</option>
+          <option value="unsure">I have an EIN but I’m not sure the name matches exactly</option>
+          <option value="none-sole">No EIN — I’m a sole proprietor</option>
+          <option value="none">No EIN and I’m not a sole proprietor</option>
+        </select>
+      </label>
+    </div>
+  </div>
+  <div class="row">
+    <div>
+      <label>Business address
+        <select id="address">
+          <option value="match">Real business address that matches my registration records</option>
+          <option value="mailbox">Mailbox / virtual office / coworking address</option>
+          <option value="home">Home address</option>
+          <option value="none">No fixed address yet</option>
+        </select>
+      </label>
+    </div>
+    <div>
+      <label>Email you’ll register with
+        <select id="email">
+          <option value="domain">Business email on my own domain (you@mybusiness.com)</option>
+          <option value="free">Free email (Gmail, Yahoo, Outlook…)</option>
+        </select>
+      </label>
+    </div>
+  </div>
+</fieldset>
+
+<h2><span class="no">2.</span>Your website &amp; policies</h2>
+<fieldset>
+  <label>Website
+    <select id="website">
+      <option value="live">Live public website on my own domain, showing my business name and contact details</option>
+      <option value="thin">Live, but thin — parked page, link-in-bio, or barely mentions the business</option>
+      <option value="social">Only a Facebook/Instagram/Google profile, no real website</option>
+      <option value="login">Website exists but key pages sit behind a login</option>
+      <option value="none">No website</option>
+    </select>
+  </label>
+  <label>Privacy policy
+    <select id="privacy">
+      <option value="full">Published policy that explicitly says mobile numbers / SMS opt-in data are never shared or sold to third parties for marketing</option>
+      <option value="generic">Published privacy policy, but it doesn’t mention texting or mobile numbers</option>
+      <option value="shares">Policy says data may be shared with partners/affiliates for marketing</option>
+      <option value="homepage">No separate policy page — the link would go to my homepage</option>
+      <option value="none">No privacy policy</option>
+    </select>
+  </label>
+  <label>Terms &amp; conditions
+    <select id="terms">
+      <option value="sms">Published terms with an SMS section (program, frequency, rates, STOP/HELP)</option>
+      <option value="generic">Published terms, but nothing about texting</option>
+      <option value="none">No terms page</option>
+    </select>
+  </label>
+</fieldset>
+
+<h2><span class="no">3.</span>How people agree to texts (opt-in)</h2>
+<fieldset>
+  <label>Main way people opt in
+    <select id="optin">
+      <option value="web-checkbox">Website form with a separate, unchecked SMS consent checkbox</option>
+      <option value="keyword">They text a keyword to my number (shown on signage/ads/site)</option>
+      <option value="paper">Paper form / in-person signup with written SMS consent</option>
+      <option value="verbal">Verbal consent (e.g. on a call or at the counter)</option>
+      <option value="bundled">Website form, but SMS consent is bundled into general terms or pre-checked</option>
+      <option value="assumed">They’re existing customers, so I assume it’s fine to text them</option>
+      <option value="purchased">Purchased / rented / scraped list</option>
+      <option value="none">No real opt-in yet</option>
+    </select>
+  </label>
+  <label>Can a reviewer see the opt-in themselves?
+    <select id="optinVisible">
+      <option value="public">Yes — public page (or public screenshot link) showing the exact consent wording</option>
+      <option value="login">Only behind a login / inside my booking or CRM tool</option>
+      <option value="describe">No — I’d just describe it in the application</option>
+      <option value="na">Not applicable / nothing to show</option>
+    </select>
+  </label>
+  <div class="checks">
+    <label style="font-weight:700">At the point of opt-in, the wording people see includes… <span class="hint" style="font-weight:400">Tick everything that is actually there today.</span></label>
+    <label><input type="checkbox" class="disclosure" value="brand"> My business / program name</label>
+    <label><input type="checkbox" class="disclosure" value="type"> What kind of texts they’ll get (reminders, offers, updates…)</label>
+    <label><input type="checkbox" class="disclosure" value="freq"> How often (“message frequency varies” or a number)</label>
+    <label><input type="checkbox" class="disclosure" value="rates"> “Message and data rates may apply”</label>
+    <label><input type="checkbox" class="disclosure" value="stophelp"> “Reply STOP to opt out, HELP for help”</label>
+    <label><input type="checkbox" class="disclosure" value="links"> Links to privacy policy and terms, right there</label>
+    <label><input type="checkbox" class="disclosure" value="separate"> SMS consent is separate from email/other consent</label>
+  </div>
+</fieldset>
+
+<h2><span class="no">4.</span>The campaign itself</h2>
+<fieldset>
+  <div class="row">
+    <div>
+      <label>What will you send? (use case)
+        <select id="usecase">
+          <option value="care">Customer care / two-way conversations</option>
+          <option value="notifications">Account notifications &amp; reminders</option>
+          <option value="marketing">Marketing &amp; promotions</option>
+          <option value="mixed">Mixed — care/notifications plus marketing</option>
+          <option value="2fa">Verification codes (2FA) only</option>
+          <option value="other">Something else</option>
+        </select>
+      </label>
+    </div>
+    <div>
+      <label>Texts per day, roughly
+        <select id="volume">
+          <option value="low">Under 500</option>
+          <option value="mid">500 – 2,000</option>
+          <option value="high">2,000 – 10,000</option>
+          <option value="huge">Over 10,000</option>
+        </select>
+      </label>
+    </div>
+  </div>
+  <label>Anything restricted in your messages?
+    <select id="restricted">
+      <option value="none">No — ordinary business messages</option>
+      <option value="age">Alcohol, tobacco/vape, firearms, or other age-gated offers</option>
+      <option value="highrisk">Cannabis/CBD, gambling, adult content, payday/high-risk lending, debt or lead-gen offers</option>
+    </select>
+  </label>
+  <label>Your campaign description, as you’d paste it into the form
+    <span class="hint">Who sends, who receives, and why. Reviewers reject vague ones (“we send updates to customers”).</span>
+    <textarea id="description" placeholder="e.g. Brightpath Dental sends appointment reminders and recall notices to patients who booked through our website or front desk…"></textarea>
+  </label>
+  <label>How you’d describe the opt-in (“message flow”), as you’d paste it
+    <span class="hint">Every way people sign up, step by step, with the page link if you have one. 40–2,048 characters on Twilio.</span>
+    <textarea id="flow" placeholder="e.g. Patients opt in at brightpathdental.com/book by ticking an unchecked box that reads…"></textarea>
+  </label>
+  <label>Sample messages — one per line, exactly as customers would receive them
+    <span class="hint">Use [brackets] for variable parts like [Name] or [Date]. At least two for marketing/mixed.</span>
+    <textarea id="samples" placeholder="Brightpath Dental: Hi [Name], reminder of your cleaning on [Date] at [Time]. Reply C to confirm, STOP to opt out."></textarea>
+  </label>
+</fieldset>
+
+<p style="margin-top:26px">
+  <button type="submit" class="run">Check my readiness →</button>
+  <button type="button" class="ghost" id="example">See a worked example</button>
+</p>
+</form>
+
+<section id="results" aria-live="polite"></section>
+
+
+<section id="rejection-codes">
+  <h2><span class="no">§</span>Got a rejection code?</h2>
+  <p>Already submitted and bounced back? Start with the code on your rejection. Each guide below explains in plain English what the reviewer is saying, why it gets flagged, the exact fix, and a checklist to run before you pay to resubmit.</p>
+  <div class="errgrid">
+    <div class="errcard"><span class="code">Error 30909</span><p><strong>Call-to-action / message flow unverifiable.</strong> The most common rejection. The reviewer could not see how people actually opt in.</p><a href="errors/30909.html">How to fix 30909 →</a></div>
+    <div class="errcard"><span class="code">Error 30886</span><p><strong>Campaign description too vague or mismatched.</strong> Your description does not clearly say who sends, who receives, what, and why — or it does not match the use case.</p><a href="errors/30886.html">How to fix 30886 →</a></div>
+    <div class="errcard"><span class="code">Error 30908</span><p><strong>No compliant privacy policy.</strong> The policy is missing, the link goes to your homepage, or it never covers SMS / mobile-number data.</p><a href="errors/30908.html">How to fix 30908 →</a></div>
+    <div class="errcard"><span class="code">Error 30905</span><p><strong>Campaign review still pending.</strong> Not a rejection. Twilio review is still in progress — wait before attaching a Messaging Service.</p><a href="errors/30905.html">How to fix 30905 →</a></div>
+    <div class="errcard"><span class="code">Error 30910</span><p><strong>Campaign text must be in English.</strong> Description, message flow, and samples must be in English; non-English samples need English translations alongside.</p><a href="errors/30910.html">How to fix 30910 →</a></div>
+  </div>
+  <p class="small">Fix <em>every</em> code on your rejection before resubmitting — each resubmission is a new vetting fee (about $15 on Twilio) and a new review round of up to about five business days. If your code is not listed here, run the checker above: it maps the common blockers to their codes.</p>
+</section>
+
+<section class="kitbox" id="fix-kit">
+  <h2>Texting Preflight — the A2P 10DLC fix kit</h2>
+  <p>By <strong>StackSprout Lab</strong>. The checker above tells you <em>what</em> is wrong. The fix kit gives you the exact wording to fix it once, correctly:</p>
+  <ul>
+    <li>Copy-paste privacy-policy SMS clause and terms section</li>
+    <li>Opt-in checkbox and keyword disclosure wording with every required element</li>
+    <li>Campaign description, message-flow, and sample-message templates by use case</li>
+    <li>A rejection decoder: every common code, what it means, and the exact fix</li>
+    <li>A before-you-resubmit checklist so you do not pay the vetting fee twice for the same mistake</li>
+  </ul>
+  <p><a class="buybtn" href="https://checkout.dodopayments.com/buy/pdt_0NvLRVE6mYCSpePASFgQj?quantity=1">Get the fix kit — $29 →</a></p>
+  <p class="small" style="color:#cfd6e4">One-time $29 via Dodo Payments. Honest note: no kit can guarantee approval — the final call is always the carrier/registry reviewer’s. Anyone who promises guaranteed approval is guessing with your vetting fees. This is practical registration help, not legal or TCPA advice.</p>
+</section>
+
+<footer>
+  <p>Built from published requirements of The Campaign Registry, US carriers/CTIA guidance, and provider docs (Twilio and others), checked January 2027. Requirements and fees change — your messaging provider’s current docs win. This check does not register anything for you and is not legal, TCPA, or compliance advice. If you send marketing texts, consent rules under the TCPA and state law apply on top of carrier registration.</p>
+</footer>
+</div>
+
+<script id="logic">
+"use strict";
+/* Pure scoring logic — no DOM access, so it can be unit-tested in Node. */
+var SHORTENERS = ["bit.ly","tinyurl.com","t.co/","goo.gl","ow.ly","rb.gy","cutt.ly","shorturl","is.gd","buff.ly","rebrand.ly"];
+function scoreBusiness(v){
+  var items=[]; // {cat,status:'pass|warn|fail',points,max,title,why,fix,code}
+  function add(cat,status,points,max,title,why,fix,code){
+    items.push({cat:cat,status:status,points:points,max:max,title:title,why:why,fix:fix||"",code:code||""});
+  }
+  var biz=(v.bizName||"").trim();
+
+  /* ---------- Brand (25) ---------- */
+  if(v.bizType==="other") add("brand","fail",0,4,"Business isn’t registered yet",
+    "Carriers register a legal business. An unregistered name with no records behind it usually fails brand verification.",
+    "Register the business (or use the sole-proprietor path if it’s just you), then apply under that exact legal name.");
+  else add("brand","pass",4,4,"Registered business type","A registrable entity type is selected.");
+
+  if(v.ein==="match") add("brand","pass",9,9,"EIN and legal name match IRS records",
+    "This is the single most common brand failure avoided: name and EIN checked against federal records.");
+  else if(v.ein==="unsure") add("brand","warn",3,9,"EIN name match is unconfirmed",
+    "The number-one reason brands come back unverified is the legal name not matching the EIN on file — punctuation, “LLC/Inc” suffixes and DBAs all count.",
+    "Pull your IRS EIN letter (CP 575) or W-9 and copy the legal name character-for-character into the application.");
+  else if(v.ein==="none-sole" && v.bizType==="sole") add("brand","warn",6,9,"Sole-proprietor path (no EIN)",
+    "Workable, but limited: one campaign, one number, and low daily caps (about 1,000/day to T-Mobile). You’ll verify your identity with a one-time code.",
+    "Fine to start. If volume grows, get a free EIN from the IRS and re-register as a standard/low-volume brand.");
+  else if(v.ein==="none-sole") add("brand","fail",0,9,"No EIN, but not a sole proprietor",
+    "Standard and low-volume brands require an EIN; the no-EIN path is only for sole proprietors.",
+    "Get an EIN (free, same-day online from the IRS for most applicants) or register as a sole proprietor if that’s accurate.");
+  else add("brand","fail",0,9,"No EIN",
+    "Without an EIN you cannot register a standard or low-volume brand, and the sole-proprietor path won’t fit your business type.",
+    "Apply for an EIN with the IRS before submitting — it’s free and usually immediate online.");
+
+  if(v.address==="match") add("brand","pass",5,5,"Address matches business records","Reviewers cross-check the address against public filings.");
+  else if(v.address==="home") add("brand","warn",3,5,"Home address",
+    "Often accepted for sole proprietors and home-based businesses, but a mismatch with your registration records can stall vetting — and the address may appear in carrier records.",
+    "Use the address on your business registration/EIN records where possible.");
+  else if(v.address==="mailbox") add("brand","warn",2,5,"Mailbox / virtual address",
+    "Mailbox and coworking addresses that don’t match public records are a known vetting failure.",
+    "Use your registered business address; keep the mailbox for mail only.");
+  else add("brand","fail",0,5,"No fixed business address",
+    "Brand registration requires a real business address.",
+    "Use the address on your state registration or EIN records.");
+
+  if(v.email==="domain") add("brand","pass",4,4,"Business-domain email","Matches your website and brand — what reviewers expect.");
+  else add("brand","warn",1,4,"Free email address (Gmail/Yahoo…)",
+    "Several providers reject or flag applications whose contact email isn’t on the business domain; it also weakens the brand/website match.",
+    "Set up you@yourbusiness.com (even a single mailbox) and register with it.");
+
+  if(biz.length>=2) add("brand","pass",3,3,"Business name provided","Used to sanity-check your samples and website.");
+  else add("brand","warn",0,3,"No business name entered",
+    "Reviewers compare the name across your brand, website, opt-in and samples. Inconsistency is a rejection reason by itself.",
+    "Enter the name exactly as it appears on your website and in your texts.");
+
+  /* ---------- Website & policies (25) ---------- */
+  if(v.website==="live") add("web","pass",10,10,"Live public website naming the business",
+    "Reviewers open it. A real site with your name and contact details anchors the whole application.");
+  else if(v.website==="thin") add("web","warn",4,10,"Website is thin or parked-looking",
+    "A parked page or link-in-bio page doesn’t evidence a real business or show what you do; website validation failures follow.",
+    "Publish a simple real site: business name, what you do, contact details, privacy policy, terms, and the opt-in form.",
+    "Twilio 30907 / 30891");
+  else if(v.website==="social") add("web","fail",1,10,"No real website — social profile only",
+    "A Facebook/Instagram/Google profile is not a substitute for a website in brand/campaign review.",
+    "Put up a basic site on your own domain before applying; it can be one page plus policy/terms pages.",
+    "Twilio 30907");
+  else if(v.website==="login") add("web","fail",2,10,"Key pages behind a login",
+    "Reviewers can’t sign in. Anything they can’t open — opt-in, policies — counts as missing.",
+    "Make the opt-in and policy pages public, or host screenshots at a public link and reference them in the message flow.",
+    "Twilio 30909");
+  else add("web","fail",0,10,"No website",
+    "An active website associated with the brand is a core vetting requirement.",
+    "Launch a simple site on your own domain first — name, services, contact, privacy, terms, opt-in.",
+    "Twilio 30907 / 30891");
+
+  if(v.privacy==="full") add("web","pass",9,9,"Privacy policy has the SMS no-sharing statement",
+    "Exactly what reviewers look for: mobile numbers/opt-in data never shared or sold for third-party marketing.");
+  else if(v.privacy==="generic") add("web","warn",3,9,"Privacy policy doesn’t mention texting",
+    "A generic policy that never mentions mobile numbers or SMS consent is a common rejection — reviewers look for the explicit no-sharing sentence.",
+    "Add an SMS section: what you collect, that mobile opt-in data is never shared/sold to third parties or affiliates for marketing, and how to opt out.",
+    "Twilio 30908 / 30932");
+  else if(v.privacy==="shares") add("web","fail",0,9,"Privacy policy allows sharing for marketing",
+    "If your policy says data may be shared with partners/affiliates for marketing, campaign review will fail it — even if you never actually share numbers.",
+    "Carve SMS data out explicitly: “Mobile numbers and SMS opt-in consent are never shared or sold to third parties or affiliates for marketing purposes.”",
+    "Twilio 30932");
+  else if(v.privacy==="homepage") add("web","fail",0,9,"Privacy link would point at the homepage",
+    "Linking the homepage instead of the policy itself is a named rejection.",
+    "Publish the policy at its own URL (e.g. yoursite.com/privacy) and link that.",
+    "Twilio 30908");
+  else add("web","fail",0,9,"No privacy policy",
+    "A compliant privacy policy is required even where the form field looks optional.",
+    "Publish one with the SMS no-sharing statement before you submit.",
+    "Twilio 30908");
+
+  if(v.terms==="sms") add("web","pass",6,6,"Terms include an SMS section","Program, frequency, rates and STOP/HELP covered.");
+  else if(v.terms==="generic") add("web","warn",2,6,"Terms don’t mention texting",
+    "Reviewers check terms for the SMS program details; silence reads as non-compliance.",
+    "Add a short SMS terms section: program name, message types, frequency, rates, HELP contact, STOP instructions.",
+    "Twilio 30882");
+  else add("web","fail",0,6,"No terms page",
+    "Compliant terms are required alongside the privacy policy.",
+    "Publish terms with an SMS section and link them at opt-in.",
+    "Twilio 30882");
+
+  /* ---------- Opt-in (30) ---------- */
+  var optinMap={
+    "web-checkbox":["pass",10,"Separate, unchecked SMS checkbox on a web form","The gold standard reviewers want to see."],
+    "keyword":["pass",9,"Keyword opt-in","Valid — as long as wherever the keyword is advertised, the full disclosure sits next to it."],
+    "paper":["warn",7,"Paper / in-person written consent","Valid, but harder to evidence: reviewers may ask for a copy/screenshot of the form with its disclosure."],
+    "verbal":["warn",5,"Verbal consent only","Allowed for some use cases, but the hardest to prove. You must describe the exact script and how consent is recorded."],
+    "bundled":["fail",1,"Bundled or pre-checked consent","Pre-checked boxes and consent buried in general terms are explicit rejections. SMS consent must be its own affirmative act."],
+    "assumed":["fail",0,"Assuming existing customers consent","Being a customer is not consent to marketing texts, and reviewers reject campaigns built on assumed consent."],
+    "purchased":["fail",0,"Purchased / rented list","Carriers prohibit texting purchased lists. This will be rejected and can get numbers blocked."],
+    "none":["fail",0,"No opt-in process yet","Consent is the centre of campaign review; without a real opt-in there is nothing to approve."]
+  };
+  var o=optinMap[v.optin]||optinMap["none"];
+  var optinFix={
+    "bundled":"Split it out: a separate, unchecked, optional checkbox used only for texts, with the full disclosure beside it.",
+    "assumed":"Collect explicit opt-in (form checkbox or keyword) before texting; for appointment-style messages, capture consent at booking.",
+    "purchased":"Do not use the list. Build opt-in through your own form/keyword instead.",
+    "none":"Add a web-form checkbox or keyword opt-in with full disclosure before applying.",
+    "verbal":"Write the exact verbal script into your message flow, including brand, frequency, rates, STOP/HELP, and how you log consent.",
+    "paper":"Keep a blank copy of the form ready to share as evidence, with the disclosure printed next to the phone field."
+  }[v.optin]||"";
+  add("optin",o[0],o[1],10,o[2],o[3],optinFix,
+      (v.optin==="bundled")?"Twilio 30925 / 30556":(v.optin==="assumed"||v.optin==="purchased"||v.optin==="none")?"Twilio 30909":"");
+
+  if(v.optinVisible==="public") add("optin","pass",8,8,"Reviewer can open the opt-in themselves",
+    "Public evidence of consent is what separates approvals from 30909 rejections.");
+  else if(v.optinVisible==="login") add("optin","fail",1,8,"Opt-in hidden behind a login",
+    "If the reviewer can’t open it, it doesn’t exist — a top rejection cause.",
+    "Publish a public opt-in page, or host screenshots of the flow at a public link and cite it in the message flow.",
+    "Twilio 30909");
+  else if(v.optinVisible==="describe") add("optin","warn",3,8,"Opt-in only described, not shown",
+    "Descriptions alone often bounce back asking for evidence, especially for off-website consent.",
+    "Link the live opt-in page (or public screenshots) inside your message-flow text.",
+    "Twilio 30909");
+  else add("optin","fail",0,8,"Nothing to show the reviewer",
+    "No verifiable call-to-action means rejection.",
+    "Create a public opt-in page with the full disclosure, then link it in the application.",
+    "Twilio 30909");
+
+  var d=v.disclosure||[];
+  var need={brand:"business/program name",type:"message type",freq:"frequency",rates:"“rates may apply”",stophelp:"STOP/HELP",links:"privacy + terms links",separate:"separate SMS consent"};
+  var missing=Object.keys(need).filter(function(k){return d.indexOf(k)===-1;});
+  var dpts=Math.round(12*(7-missing.length)/7);
+  if(missing.length===0) add("optin","pass",12,12,"Opt-in disclosure is complete",
+    "Brand, type, frequency, rates, STOP/HELP, policy links and separate consent — all six-plus elements reviewers check.");
+  else if(missing.length<=3) add("optin","warn",dpts,12,"Opt-in disclosure is missing: "+missing.map(function(k){return need[k];}).join(", "),
+    "Each missing element is its own rejection code; reviewers check them one by one.",
+    "Add the missing pieces to the exact wording beside the checkbox/keyword — template in the fix kit.",
+    "Twilio 30924");
+  else add("optin","fail",dpts,12,"Opt-in disclosure is missing: "+missing.map(function(k){return need[k];}).join(", "),
+    "Consent wording missing most required elements will be rejected as non-compliant.",
+    "Replace it with complete wording: brand + type + frequency + rates + STOP/HELP + policy links, as separate unchecked consent.",
+    "Twilio 30924 / 30544–30570");
+
+  /* ---------- Campaign & samples (20) ---------- */
+  var desc=(v.description||"").trim();
+  if(desc.length>=120) add("campaign","pass",5,5,"Campaign description is specific",
+    "Long enough to say who sends, who receives and why — vague descriptions are error 30886.");
+  else if(desc.length>=40) add("campaign","warn",3,5,"Campaign description is short",
+    "It clears the 40-character minimum but may read as vague. Reviewers want who sends, who receives, what and why.",
+    "Expand to 2–3 sentences naming your business, your audience, message types and how they opted in.",
+    "Twilio 30886");
+  else add("campaign","fail",0,5,"Campaign description missing or under 40 characters",
+    "Below the minimum, and vague descriptions are a named rejection.",
+    "Write 2–3 specific sentences: business, audience, message types, opt-in source.",
+    "Twilio 30886");
+
+  var flow=(v.flow||"").trim();
+  var flowHasLink=/https?:\/\//i.test(flow);
+  if(flow.length>=200 && flowHasLink) add("campaign","pass",5,5,"Message flow is detailed and links the opt-in",
+    "Step-by-step flow plus a public link is exactly what reviewers ask for.");
+  else if(flow.length>=40) add("campaign","warn",flowHasLink?4:2,5,"Message flow needs more detail"+(flowHasLink?"":" and a public opt-in link"),
+    "The flow must describe every opt-in method, step by step, including the consent wording people see. Thin flows draw 30909.",
+    "Describe each method end-to-end, quote the disclosure, and paste the public opt-in URL (or screenshot link).",
+    "Twilio 30909");
+  else add("campaign","fail",0,5,"Message flow missing or under 40 characters",
+    "The call-to-action/message-flow field is mandatory (40–2,048 characters on Twilio) and the most-rejected part of the form.",
+    "Write the full flow: where people see it, what they tick/text, the exact disclosure, and the public link.",
+    "Twilio 30909");
+
+  var samples=(v.samples||"").split(/\n+/).map(function(s){return s.trim();}).filter(Boolean);
+  var needSamples=(v.usecase==="marketing"||v.usecase==="mixed")?2:1;
+  if(samples.length===0) add("campaign","fail",0,6,"No sample messages",
+    "Samples are mandatory and must mirror what you’ll really send.",
+    "Add "+needSamples+"+ real samples with [bracketed] variables, your business name, and STOP language.",
+    "Twilio 30893");
+  else{
+    var joined=samples.join(" ");
+    var problems=[];
+    if(samples.length<needSamples) problems.push("only "+samples.length+" sample(s) — "+needSamples+"+ expected for this use case");
+    if(biz && joined.toLowerCase().indexOf(biz.toLowerCase().split(" ")[0])===-1)
+      problems.push("no sample names your business");
+    if(!/\bstop\b/i.test(joined) && v.usecase!=="2fa") problems.push("no STOP/opt-out language in any sample");
+    var lower=joined.toLowerCase();
+    var short=SHORTENERS.filter(function(s){return lower.indexOf(s)>-1;});
+    if(short.length) problems.push("public link shortener ("+short.join(", ")+") — carriers reject these");
+    if(/http:\/\//i.test(joined)) problems.push("non-HTTPS (http://) link");
+    if(/lorem|placeholder|your business name|\[brand\]|\[company\]/i.test(joined))
+      problems.push("leftover template placeholder text");
+    if(problems.length===0) add("campaign","pass",6,6,"Sample messages look compliant",
+      samples.length+" sample(s), business named, opt-out present, no shorteners or placeholders.");
+    else add("campaign",problems.length>=3?"fail":"warn",Math.max(0,6-2*problems.length),6,
+      "Sample message issues: "+problems.join("; "),
+      "Samples must match the declared use case, name the business, and avoid public shorteners — each is a checked rejection reason.",
+      "Rewrite samples as real messages: business name up front, [variables] bracketed, STOP in at least one, full HTTPS links on your own domain.",
+      "Twilio 30893 / 30892");
+  }
+
+  if(v.restricted==="none") add("campaign","pass",2,2,"No restricted content","Ordinary business messaging.");
+  else if(v.restricted==="age") add("campaign","warn",1,2,"Age-gated content",
+    "Alcohol/tobacco/firearms content faces extra restrictions and some providers refuse it; age-gating evidence may be required.",
+    "Check your provider’s restricted-content policy before paying fees; be ready to show age verification.",
+    "Twilio 30883");
+  else add("campaign","fail",0,2,"High-risk / prohibited content category",
+    "Cannabis, gambling, adult, high-risk lending and third-party lead-gen are refused by major providers regardless of paperwork.",
+    "Confirm with your provider in writing before spending on registration; consider whether a different channel fits.",
+    "Twilio 30883");
+
+  var volCap = (v.bizType==="sole"||v.ein==="none-sole") ? "low" : null;
+  if(volCap && (v.volume==="mid"||v.volume==="high"||v.volume==="huge"))
+    add("campaign","warn",0,2,"Volume exceeds sole-proprietor caps",
+      "Sole-proprietor brands are capped around 1,000 messages/day to T-Mobile (about 3,000 across carriers). Your stated volume will hit that ceiling.",
+      "Get an EIN and register as low-volume standard (up to ~2,000/day to T-Mobile) or standard for higher throughput.");
+  else if(v.volume==="huge" && v.bizType!=="sole")
+    add("campaign","warn",1,2,"High volume needs a strong trust score",
+      "Standard-brand throughput is set by vetting/trust score; 10,000+/day usually needs additional vetting and a clean history.",
+      "Budget for external vetting and ramp volume gradually.");
+  else add("campaign","pass",2,2,"Volume fits the brand type","No throughput red flag at this level.");
+
+  /* ---------- Totals ---------- */
+  var cats={brand:{label:"Brand identity",got:0,max:0},web:{label:"Website & policies",got:0,max:0},
+            optin:{label:"Opt-in & consent",got:0,max:0},campaign:{label:"Campaign & samples",got:0,max:0}};
+  var total=0,max=0,fails=0,warns=0;
+  items.forEach(function(i){cats[i.cat].got+=i.points;cats[i.cat].max+=i.max;total+=i.points;max+=i.max;
+    if(i.status==="fail")fails++; if(i.status==="warn")warns++;});
+  var pct=Math.round(100*total/max);
+  var verdict,verdictLine;
+  if(fails===0 && pct>=92){verdict="Ready to submit";verdictLine="No hard blockers found. Fix the warnings if you can, then submit — approval is still the reviewer’s call.";}
+  else if(fails<=2 && pct>=60){verdict="Close — fix the blockers first";verdictLine="You’re within reach, but submitting now risks a rejection and another vetting fee. Clear the red items first.";}
+  else if(pct>=40){verdict="Not yet — several fixes needed";verdictLine="Submitting now would very likely be rejected. Work through the red items; most are website/wording fixes, not paperwork.";}
+  else{verdict="Not ready to submit";verdictLine="Core pieces (identity, website, or consent) are missing. Build those first — the fix kit walks through each one.";}
+  return {score:pct,total:total,max:max,fails:fails,warns:warns,verdict:verdict,verdictLine:verdictLine,
+          cats:cats,items:items};
+}
+if(typeof module!=="undefined"&&module.exports){module.exports={scoreBusiness:scoreBusiness};}
+</script>
+
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id);};
+  function collect(){
+    return {bizName:$("bizName").value,bizType:$("bizType").value,ein:$("ein").value,
+      address:$("address").value,email:$("email").value,website:$("website").value,
+      privacy:$("privacy").value,terms:$("terms").value,optin:$("optin").value,
+      optinVisible:$("optinVisible").value,
+      disclosure:Array.prototype.map.call(document.querySelectorAll(".disclosure:checked"),function(c){return c.value;}),
+      usecase:$("usecase").value,volume:$("volume").value,restricted:$("restricted").value,
+      description:$("description").value,flow:$("flow").value,samples:$("samples").value};
+  }
+  function esc(s){return s.replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+  function render(r){
+    var order={fail:0,warn:1,pass:2};
+    var items=r.items.slice().sort(function(a,b){return order[a.status]-order[b.status];});
+    var html='<div class="scorecard"><div class="score">'+r.score+'<span style="font-size:1.4rem">/100</span></div>'
+      +'<p class="verdict">'+esc(r.verdict)+'</p><p style="margin:.2em 0">'+esc(r.verdictLine)+'</p>'
+      +'<p class="small">'+r.fails+' blocker(s) · '+r.warns+' warning(s). Fix blockers before paying any vetting fee.</p><div class="cats">';
+    Object.keys(r.cats).forEach(function(k){var c=r.cats[k];var p=Math.round(100*c.got/c.max);
+      html+='<div class="cat"><b>'+esc(c.label)+'</b>'+c.got+' / '+c.max+'<div class="bar"><i style="width:'+p+'%"></i></div></div>';});
+    html+='</div></div>';
+    items.forEach(function(i){
+      html+='<div class="item '+i.status+'"><h3><span class="tag">'+i.status.toUpperCase()+'</span>'+esc(i.title)
+        +(i.code?' <span class="code">('+esc(i.code)+')</span>':'')+'</h3><p>'+esc(i.why)+'</p>'
+        +(i.fix?'<div class="fix"><b>Fix:</b> '+esc(i.fix)+'</div>':'')+'</div>';
+    });
+    html+='<div class="cta"><h2>Want the exact wording?</h2>'
+      +'<p>The fix kit has copy-paste privacy clauses, opt-in checkbox text, campaign descriptions, sample messages by use case, and a decoder for every rejection code above — so you fix each item once, correctly. <a href="https://checkout.dodopayments.com/buy/pdt_0NvLRVE6mYCSpePASFgQj?quantity=1">Get the fix kit — $29 →</a></p>'
+      +'<p class="small" style="color:#cfd6e4">One-time $29. No approval is guaranteed — anyone who promises that is guessing with your vetting fees.</p></div>';
+    var el=$("results");el.innerHTML=html;el.style.display="block";
+    el.scrollIntoView({behavior:"smooth",block:"start"});
+  }
+  $("check").addEventListener("submit",function(e){e.preventDefault();render(scoreBusiness(collect()));});
+  $("example").addEventListener("click",function(){
+    $("bizName").value="Brightpath Dental";$("bizType").value="llc";$("ein").value="match";
+    $("address").value="match";$("email").value="domain";$("website").value="live";
+    $("privacy").value="generic";$("terms").value="generic";$("optin").value="web-checkbox";
+    $("optinVisible").value="public";
+    document.querySelectorAll(".disclosure").forEach(function(c){
+      c.checked=["brand","type","rates","stophelp"].indexOf(c.value)>-1;});
+    $("usecase").value="notifications";$("volume").value="low";$("restricted").value="none";
+    $("description").value="Brightpath Dental sends appointment reminders and recall notices to patients who booked through our website or front desk and opted in to text reminders.";
+    $("flow").value="Patients opt in at https://brightpathdental.com/book by ticking an unchecked SMS checkbox beside the phone field. The checkbox reads: I agree to receive appointment reminder texts from Brightpath Dental. Msg & data rates may apply. Reply STOP to opt out, HELP for help.";
+    $("samples").value="Brightpath Dental: Hi [Name], reminder of your cleaning on [Date] at [Time]. Reply C to confirm, STOP to opt out.\nBrightpath Dental: You are due for your 6-month checkup. Book at https://brightpathdental.com/book Reply STOP to opt out.";
+    render(scoreBusiness(collect()));
+  });
+})();
+</script>
+</body>
+</html>
