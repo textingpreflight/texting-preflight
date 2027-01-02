@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SMS Opt-In Wording for A2P 10DLC: 5 Patterns That Pass Review — Texting Preflight</title>
+<meta name="description" content="Copy-ready SMS opt-in wording for A2P 10DLC: web form, keyword, paper, verbal and POS patterns, the six disclosure elements reviewers check, and the pre-checked-box trap.">
+<link rel="canonical" href="https://textingpreflight.github.io/texting-preflight/blog/sms-opt-in-wording-a2p-10dlc.html">
+<style>
+  :root{--paper:#f7f3ea;--paper2:#fffdf7;--ink:#22304a;--ink-soft:#4a5872;--rule:#d9d2c0;--red:#b3402e;--green:#2e6b3e;--amber:#9a6a12;--tape:rgba(232,220,170,.75)}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:Georgia,'Times New Roman',serif;line-height:1.6;background-image:repeating-linear-gradient(transparent,transparent 31px,rgba(120,130,160,.10) 32px)}
+  .wrap{max-width:820px;margin:0 auto;padding:28px 18px 70px}
+  .crumb{font-size:.9rem;margin:0 0 14px}
+  .crumb a{color:var(--ink)}
+  header{position:relative;background:var(--paper2);border:1px solid var(--rule);padding:26px 28px 20px;box-shadow:2px 3px 0 rgba(60,50,20,.12);transform:rotate(-.3deg)}
+  header::before{content:"";position:absolute;top:-13px;left:44%;width:110px;height:26px;background:var(--tape);transform:rotate(-2deg);border-left:1px dashed rgba(0,0,0,.12);border-right:1px dashed rgba(0,0,0,.12)}
+  .kicker{font-size:.88rem;color:var(--ink-soft);margin:0;letter-spacing:.12em;text-transform:uppercase}
+  h1{font-size:1.85rem;line-height:1.2;margin:.25em 0 .35em}
+  h1 .u{border-bottom:3px solid var(--red);padding-bottom:1px}
+  .lede{font-size:1.06rem;color:var(--ink-soft);margin:0 0 .5em}
+  .small{font-size:.88rem;color:var(--ink-soft)}
+  h2{font-size:1.25rem;margin:1.7em 0 .4em;border-bottom:2px solid var(--ink);padding-bottom:.15em}
+  h2 .no{color:var(--red);font-style:italic;margin-right:.35em}
+  .note{background:#fbf7ea;border:1px dashed #c9bd97;padding:12px 16px;margin:16px 0}
+  .note b{color:var(--red)}
+  .good{background:#f2f7ee;border:1px dashed #9db98f;padding:12px 16px;margin:16px 0}
+  ol li,ul li{margin:.45em 0}
+  .checklist{list-style:none;padding-left:0;background:var(--paper2);border:1px solid var(--rule);padding:16px 20px;box-shadow:2px 2px 0 rgba(60,50,20,.10)}
+  .checklist li{padding-left:1.7em;position:relative;margin:.55em 0}
+  .checklist li::before{content:"☐";position:absolute;left:0;color:var(--red);font-weight:700}
+  code{font-family:ui-monospace,Menlo,monospace;font-size:.92em;background:#efe9d8;padding:1px 5px}
+  .cta{margin-top:30px;background:var(--ink);color:#f2eee2;padding:22px 26px;transform:rotate(-.25deg);box-shadow:3px 4px 0 rgba(60,50,20,.25)}
+  .cta h2{border-color:#f2eee2;color:#fff;margin-top:0}
+  .cta a{color:#ffd98a}
+  .buybtn{display:inline-block;background:#ffd98a;color:#22304a !important;font-weight:700;text-decoration:none;padding:11px 20px;border:2px solid #ffd98a;box-shadow:3px 3px 0 rgba(0,0,0,.35)}
+  .other{margin-top:28px;background:var(--paper2);border:1px solid var(--rule);padding:16px 20px}
+  .other ul{margin:.4em 0;padding-left:1.2em}
+  .other a{color:var(--ink)}
+  footer{margin-top:40px;font-size:.86rem;color:var(--ink-soft);border-top:1px solid var(--rule);padding-top:14px}
+  @media(max-width:640px){h1{font-size:1.5rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<p class="crumb"><a href="../index.html">← Texting Preflight — free A2P 10DLC readiness check</a> · <a href="index.html">Blog</a> · <a href="../inbox.html">Free SPF / DKIM / DMARC checker</a></p>
+<header>
+  <p class="kicker">A2P 10DLC · Opt-in wording · January 2027</p>
+  <h1>SMS opt-in wording that <span class="u">survives A2P review</span>: 5 copy-ready patterns</h1>
+  <p class="lede">Most A2P 10DLC rejections are not about your business — they are about one checkbox. The reviewer opens your opt-in page, cannot tell exactly what a customer agreed to, and sends the campaign back. This guide shows the five opt-in patterns reviewers see most often (web form, keyword, paper form, verbal, and point-of-sale), the exact disclosure elements each one needs, and the small wording choices that quietly cause rejections.</p>
+  <p class="small">Disclosure: I built this free checker; the fix kit is paid ($29). No wording here guarantees approval — that is always the reviewer's call. Practical registration help, not legal or TCPA advice.</p>
+</header>
+
+<h2><span class="no">1.</span>The six elements every opt-in must show</h2>
+<p>Whatever the channel, a reviewer is looking for the same six things next to the point of consent:</p>
+<ul class="checklist">
+  <li><strong>Brand name</strong> — the actual business sending the texts, named, not just "we"</li>
+  <li><strong>What they will receive</strong> — appointment reminders, order updates, offers; be specific</li>
+  <li><strong>Frequency</strong> — "up to 4 messages/month" beats "occasional messages"</li>
+  <li><strong>"Message and data rates may apply"</strong> — carriers still expect this line</li>
+  <li><strong>STOP to opt out, HELP for help</strong> — both, spelled out</li>
+  <li><strong>Links to your privacy policy and terms</strong> — full, working links, not "see our site"</li>
+</ul>
+<p>Miss one and the campaign description you wrote in the registration form will not match the live opt-in — that mismatch is what error 30909 is really about. Our <a href="../errors/30909.html">30909 guide</a> walks through that code in detail.</p>
+
+<h2><span class="no">2.</span>Pattern one: the web form checkbox</h2>
+<p>The checkbox must start <em>unchecked</em>. A pre-checked box is the single most common opt-in failure we see, because consent that was pre-ticked is not consent a reviewer can verify. Put the disclosure directly beside the box, not in a footer:</p>
+<div class="note">☐ Text me appointment reminders and occasional offers from <strong>[Business Name]</strong> at the number above. Up to 4 msgs/month. Msg &amp; data rates may apply. Reply STOP to opt out, HELP for help. <a href="../index.html">Privacy Policy</a> · <a href="../index.html">Terms</a></div>
+<p>Two traps: making the phone field required for a service and treating that as marketing consent (it is not — keep the SMS checkbox separate and optional), and burying the disclosure behind a "more" link the reviewer may never open.</p>
+
+<h2><span class="no">3.</span>Pattern two: text-a-keyword</h2>
+<p>"Text JOIN to 555-0100" works only if the sign, page or ad carrying the keyword also carries the disclosure. The keyword alone tells the reviewer nothing about what people agreed to. Put the six elements under the call to action, and make the confirmation reply restate them: brand, what to expect, frequency, rates, STOP/HELP. Keep a screenshot of wherever the keyword is advertised — reviewers ask for it, and a public link beats an attachment they cannot open.</p>
+
+<h2><span class="no">4.</span>Pattern three: paper and point-of-sale forms</h2>
+<p>Intake forms, sign-up sheets and POS prompts are legitimate opt-ins, but only if you can show them. Photograph or scan the blank form, host it at a public link, and describe it exactly in the message-flow field. The form itself needs the same disclosure printed next to the phone-number field — a phone number collected for "contact purposes" does not become marketing consent later. If staff collect numbers verbally, use pattern four.</p>
+
+<h2><span class="no">5.</span>Pattern four: verbal opt-in</h2>
+<p>Verbal consent is allowed for some use cases, but it is the hardest to prove, so the script matters. Staff should say the brand, the message type, the frequency, rates, and STOP/HELP, and get a clear yes — then log the date, time and who took the consent. In your registration, quote the script word for word. "Customers agree verbally" with no script quoted is a rejection waiting to happen. When in doubt, follow a verbal yes with a confirmation text that restates the terms.</p>
+
+<h2><span class="no">6.</span>Pattern five: the existing-customer trap</h2>
+<p>"They already buy from us" is not an opt-in method. Neither is a purchased list, a scraped directory, or numbers from a partner — carriers treat those as grounds for rejection and, later, for filtering. If your only consent evidence is a customer relationship, run a proper opt-in first (web form or keyword), then register the campaign describing that. It is slower by a week and cheaper than a second vetting fee.</p>
+
+<h2><span class="no">7.</span>Before you resubmit: the two-minute check</h2>
+<ul class="checklist">
+  <li>Open your opt-in page logged out, on your phone — can a stranger reach it?</li>
+  <li>Is the checkbox unchecked, with all six disclosure elements beside it?</li>
+  <li>Does your privacy policy say mobile numbers are never shared or sold for third-party marketing? (See <a href="../errors/30908.html">error 30908</a>.)</li>
+  <li>Do your sample messages name the business and include STOP?</li>
+  <li>Does the campaign description quote the opt-in wording exactly, with a full HTTPS link?</li>
+</ul>
+<p>Run the <a href="../index.html">free A2P 10DLC readiness check</a> before you pay to resubmit — it walks the same points a reviewer checks, in about three minutes, and nothing you type leaves the page. Sending email as well as texts? The <a href="../inbox.html">free SPF / DKIM / DMARC checker</a> covers the Gmail/Yahoo side.</p>
+
+<section class="cta">
+  <h2>Want the copy-paste version?</h2>
+  <p>The <strong>Texting Preflight A2P 10DLC fix kit</strong> from StackSprout Lab includes fill-in opt-in wording for each pattern above, privacy-policy and terms SMS sections, message-flow text, and sample messages — the parts reviewers actually read. One-time $29 via Dodo Payments, 14-day refund.</p>
+  <p><a class="buybtn" href="https://checkout.dodopayments.com/buy/pdt_0NvLRVE6mYCSpePASFgQj?quantity=1">Texting kit — $29 →</a> &nbsp; <a class="buybtn" href="../index.html">Free checker first →</a></p>
+  <p class="small" style="color:#cfd6e4">No approval is guaranteed — anyone promising that is guessing. Practical help only, not legal or TCPA advice.</p>
+</section>
+
+<div class="other">
+  <strong>Keep reading</strong>
+  <ul>
+    <li><a href="a2p-10dlc-rejected-fix-checklist.html">A2P 10DLC rejected? The complete fix checklist</a></li>
+    <li><a href="../errors/30909.html">Error 30909 — reviewer can't verify your opt-in</a></li>
+    <li><a href="dmarc-none-to-reject-ramp.html">DMARC p=none to p=reject, without breaking your own email</a></li>
+    <li><a href="../index.html">Free A2P checker</a> · <a href="../inbox.html">Free email-auth checker</a></li>
+  </ul>
+</div>
+
+<footer>
+  <p>Written January 2027. Carrier and registry requirements change; your provider's documentation wins. Practical registration help only; not legal, TCPA or compliance advice.</p>
+</footer>
+</div>
+</body>
+</html>
