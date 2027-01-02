@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One-Click Unsubscribe Setup (RFC 8058): The Gmail & Yahoo Headers, Explained — Texting Preflight</title>
+<meta name="description" content="Set up one-click unsubscribe the way Gmail and Yahoo require: List-Unsubscribe and List-Unsubscribe-Post headers, DKIM coverage, the POST endpoint rules, and how to test it.">
+<link rel="canonical" href="https://textingpreflight.github.io/texting-preflight/blog/one-click-unsubscribe-setup.html">
+<style>
+  :root{--paper:#f7f3ea;--paper2:#fffdf7;--ink:#22304a;--ink-soft:#4a5872;--rule:#d9d2c0;--red:#b3402e;--green:#2e6b3e;--amber:#9a6a12;--tape:rgba(232,220,170,.75)}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:Georgia,'Times New Roman',serif;line-height:1.6;background-image:repeating-linear-gradient(transparent,transparent 31px,rgba(120,130,160,.10) 32px)}
+  .wrap{max-width:820px;margin:0 auto;padding:28px 18px 70px}
+  .crumb{font-size:.9rem;margin:0 0 14px}
+  .crumb a{color:var(--ink)}
+  header{position:relative;background:var(--paper2);border:1px solid var(--rule);padding:26px 28px 20px;box-shadow:2px 3px 0 rgba(60,50,20,.12);transform:rotate(-.3deg)}
+  header::before{content:"";position:absolute;top:-13px;left:44%;width:110px;height:26px;background:var(--tape);transform:rotate(-2deg);border-left:1px dashed rgba(0,0,0,.12);border-right:1px dashed rgba(0,0,0,.12)}
+  .kicker{font-size:.88rem;color:var(--ink-soft);margin:0;letter-spacing:.12em;text-transform:uppercase}
+  h1{font-size:1.85rem;line-height:1.2;margin:.25em 0 .35em}
+  h1 .u{border-bottom:3px solid var(--red);padding-bottom:1px}
+  .lede{font-size:1.06rem;color:var(--ink-soft);margin:0 0 .5em}
+  .small{font-size:.88rem;color:var(--ink-soft)}
+  h2{font-size:1.25rem;margin:1.7em 0 .4em;border-bottom:2px solid var(--ink);padding-bottom:.15em}
+  h2 .no{color:var(--red);font-style:italic;margin-right:.35em}
+  .note{background:#fbf7ea;border:1px dashed #c9bd97;padding:12px 16px;margin:16px 0}
+  .note b{color:var(--red)}
+  .good{background:#f2f7ee;border:1px dashed #9db98f;padding:12px 16px;margin:16px 0}
+  ol li,ul li{margin:.45em 0}
+  .checklist{list-style:none;padding-left:0;background:var(--paper2);border:1px solid var(--rule);padding:16px 20px;box-shadow:2px 2px 0 rgba(60,50,20,.10)}
+  .checklist li{padding-left:1.7em;position:relative;margin:.55em 0}
+  .checklist li::before{content:"☐";position:absolute;left:0;color:var(--red);font-weight:700}
+  code{font-family:ui-monospace,Menlo,monospace;font-size:.92em;background:#efe9d8;padding:1px 5px}
+  .cta{margin-top:30px;background:var(--ink);color:#f2eee2;padding:22px 26px;transform:rotate(-.25deg);box-shadow:3px 4px 0 rgba(60,50,20,.25)}
+  .cta h2{border-color:#f2eee2;color:#fff;margin-top:0}
+  .cta a{color:#ffd98a}
+  .buybtn{display:inline-block;background:#ffd98a;color:#22304a !important;font-weight:700;text-decoration:none;padding:11px 20px;border:2px solid #ffd98a;box-shadow:3px 3px 0 rgba(0,0,0,.35)}
+  .other{margin-top:28px;background:var(--paper2);border:1px solid var(--rule);padding:16px 20px}
+  .other ul{margin:.4em 0;padding-left:1.2em}
+  .other a{color:var(--ink)}
+  footer{margin-top:40px;font-size:.86rem;color:var(--ink-soft);border-top:1px solid var(--rule);padding-top:14px}
+  @media(max-width:640px){h1{font-size:1.5rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<p class="crumb"><a href="../inbox.html">← Free SPF / DKIM / DMARC checker</a> · <a href="index.html">Blog</a> · <a href="../index.html">Free A2P 10DLC readiness check</a></p>
+<header>
+  <p class="kicker">Email authentication · Sender rules · January 2027</p>
+  <h1>One-click unsubscribe: the <span class="u">two headers</span> Gmail &amp; Yahoo actually check</h1>
+  <p class="lede">A footer link that says "unsubscribe" is no longer the whole job. For bulk marketing mail, Gmail and Yahoo want a machine-readable exit: an Unsubscribe button in the mailbox itself that works in one click, with no login, no confirmation page, and no "are you sure?" This guide shows the exact headers, the endpoint rules behind them, and how to test your own setup in five minutes.</p>
+  <p class="small">Disclosure: I built this free checker; the fix kit is paid ($29). Nothing here guarantees inbox placement — that is always the mailbox provider's call. Practical sending help, not legal advice.</p>
+</header>
+
+<h2><span class="no">1.</span>Who this applies to</h2>
+<p>Gmail treats you as a bulk sender at roughly 5,000 or more messages in 24 hours to personal Gmail accounts, counted per domain — and once you cross that line, you stay a bulk sender. Yahoo does not publish a number, just "significant volume." For bulk senders, marketing and subscribed mail must support one-click unsubscribe <em>and</em> carry a clearly visible unsubscribe link in the body. Transactional mail — receipts, password resets, shipping notices — is exempt from the one-click requirement. If you send a newsletter, a promo, or a "we miss you" campaign, assume the rule covers you, even if you are under the threshold today; setting it up early is cheaper than scrambling after a campaign is throttled.</p>
+
+<h2><span class="no">2.</span>The two headers, exactly</h2>
+<p>One-click unsubscribe is defined by RFC 8058 and needs both of these headers on every marketing message:</p>
+<div class="note"><code>List-Unsubscribe: &lt;https://your-domain.example/unsubscribe/7f3a9c2e41d8&gt;</code><br><code>List-Unsubscribe-Post: List-Unsubscribe=One-Click</code></div>
+<ul class="checklist">
+  <li>The <code>List-Unsubscribe</code> header must contain <strong>one HTTPS URL</strong>. A <code>mailto:</code> address may ride along, but on its own it does not satisfy Gmail.</li>
+  <li><code>List-Unsubscribe-Post</code> must contain exactly <code>List-Unsubscribe=One-Click</code> — no extra values, no creative spelling.</li>
+  <li>The URL must identify <strong>which recipient</strong> is leaving <strong>which list</strong> all by itself, using an opaque, hard-to-guess token. No plain email addresses in the URL, nothing a stranger could enumerate to unsubscribe your whole list.</li>
+</ul>
+<p>Most email platforms (Mailchimp, Brevo, ConvertKit, SES with the right configuration) add these headers for you. If you send through your own code or a CRM's custom SMTP, you probably have to add them yourself — check before assuming.</p>
+
+<h2><span class="no">3.</span>DKIM must sign both headers</h2>
+<p>This is the step people miss. RFC 8058 requires a valid DKIM signature covering at least <code>List-Unsubscribe</code> and <code>List-Unsubscribe-Post</code>, and mailbox providers should not offer the one-click button without it. Open a sent campaign, view the full headers, and look at the <code>h=</code> list inside <code>DKIM-Signature</code> — both header names should appear there, lowercased, like <code>h=from:to:subject:list-unsubscribe:list-unsubscribe-post</code>. If your platform signs only From/To/Subject, the button may silently never appear, even though the headers look right. This is also one more reason DKIM alignment matters generally; our <a href="../inbox.html">free SPF / DKIM / DMARC checker</a> shows whether your domain's authentication is in order before you dig into headers.</p>
+
+<h2><span class="no">4.</span>The endpoint rules nobody reads</h2>
+<p>When a reader clicks Unsubscribe in Gmail, Gmail itself sends an HTTP POST to your URL. Your server must handle that POST under strict conditions:</p>
+<ul class="checklist">
+  <li><strong>No login, no cookies, no session.</strong> The POST arrives with no context — the token in the URL is the whole credential.</li>
+  <li><strong>No redirect.</strong> Your endpoint must not answer with an HTTPS redirect; process the request and return success directly.</li>
+  <li><strong>No confirmation step.</strong> The POST <em>is</em> the unsubscribe. A "click here to confirm" page breaks the contract.</li>
+  <li><strong>Fast.</strong> Honour the request within 48 hours at the latest (Gmail and Yahoo both say two days) — in practice, remove them immediately, including from campaigns already queued.</li>
+</ul>
+<p>A subtle failure mode: security scanners and link-prefetchers sometimes GET your unsubscribe URL before the human does. That is exactly why RFC 8058 uses POST for the real action — a GET on the same URL should show a friendly page, not unsubscribe anyone. If your endpoint unsubscribes on GET, scanners will quietly shrink your list.</p>
+
+<h2><span class="no">5.</span>Keep the footer link too</h2>
+<p>One-click headers do not replace the visible link. Gmail explicitly requires both: the header mechanism <em>and</em> a clearly visible unsubscribe link in the message body. Make the footer link go to a page that works without login, pre-filled from the same token, with one obvious button. And keep the spam-complaint math in mind: Gmail wants your spam rate below 0.1% and never at 0.3%; Yahoo publishes the same 0.3% ceiling. Every reader who cannot find the exit becomes a potential spam complaint instead — the unsubscribe button is deliverability insurance, not a courtesy. For the full picture, see our <a href="gmail-yahoo-sender-requirements-2027.html">Gmail &amp; Yahoo sender requirements guide</a>.</p>
+
+<h2><span class="no">6.</span>Test it like a mailbox would</h2>
+<ol>
+  <li>Send a real campaign (or a test that uses the same sending path) to a personal Gmail address you control.</li>
+  <li>Check the Unsubscribe button appears next to your sender name. If it does not, view full headers: are both headers present, and does DKIM's <code>h=</code> list cover them?</li>
+  <li>Click it. Confirm you are removed — no login, no confirmation page — and that the next scheduled send skips that address.</li>
+  <li>Repeat with a Yahoo address if your list has many Yahoo/AOL readers.</li>
+  <li>Also click the footer link and confirm that path works logged-out, on a phone.</li>
+</ol>
+<p>While you are in the headers, run your domain through the <a href="../inbox.html">free email-auth checker</a> — SPF, DKIM and DMARC alignment are the foundation the unsubscribe button sits on, and our <a href="dmarc-none-to-reject-ramp.html">DMARC ramp guide</a> covers tightening the policy once the basics pass. Sending texts as well as email? The <a href="../index.html">free A2P 10DLC readiness check</a> covers the carrier side.</p>
+
+<section class="cta">
+  <h2>Want the worked examples?</h2>
+  <p>The <strong>Inbox Preflight SPF, DKIM &amp; DMARC fix kit</strong> from StackSprout Lab includes header examples, alignment worksheets, the DMARC ramp plan, and a troubleshooting decoder for the failures that send mail to spam. One-time $29 via Dodo Payments, 14-day refund.</p>
+  <p><a class="buybtn" href="https://checkout.dodopayments.com/buy/pdt_0NvLXES7N0HHo0n0kJuuZ?quantity=1">Inbox kit — $29 →</a> &nbsp; <a class="buybtn" href="../inbox.html">Free checker first →</a></p>
+  <p class="small" style="color:#cfd6e4">No inbox placement is guaranteed — anyone promising that is guessing. Practical help only, not legal advice.</p>
+</section>
+
+<div class="other">
+  <strong>Keep reading</strong>
+  <ul>
+    <li><a href="gmail-yahoo-sender-requirements-2027.html">Gmail &amp; Yahoo sender requirements, in plain English</a></li>
+    <li><a href="dmarc-none-to-reject-ramp.html">DMARC p=none to p=reject, without breaking your own email</a></li>
+    <li><a href="sms-opt-in-wording-a2p-10dlc.html">SMS opt-in wording that survives A2P review</a></li>
+    <li><a href="../inbox.html">Free email-auth checker</a> · <a href="../index.html">Free A2P checker</a></li>
+  </ul>
+</div>
+
+<footer>
+  <p>Written January 2027 against RFC 8058 and published Gmail/Yahoo sender requirements. Requirements change; your provider's documentation wins. Practical sending help only; not legal advice.</p>
+</footer>
+</div>
+</body>
+</html>
