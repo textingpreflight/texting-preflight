@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free 1-Page Checklist: A2P 10DLC + SPF/DKIM/DMARC — Texting Preflight</title>
+<meta name="description" content="Free one-page pre-flight checklist before you submit an A2P 10DLC campaign or send business email: opt-in, privacy policy, EIN match, samples, SPF, DKIM, DMARC and alignment.">
+<style>
+  :root{--paper:#f7f3ea;--paper2:#fffdf7;--ink:#22304a;--soft:#4a5872;--rule:#d9d2c0;--red:#b3402e;--tape:rgba(232,220,170,.8)}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:Georgia,'Times New Roman',serif;line-height:1.45;
+    background-image:repeating-linear-gradient(transparent,transparent 31px,rgba(120,130,160,.10) 32px)}
+  .wrap{max-width:980px;margin:0 auto;padding:30px 18px 56px}
+  .sheet{position:relative;background:var(--paper2);border:1px solid var(--rule);padding:30px 34px 26px;
+    box-shadow:3px 4px 0 rgba(60,50,20,.14);transform:rotate(-.2deg)}
+  .sheet::before{content:"";position:absolute;top:-13px;left:43%;width:130px;height:26px;background:var(--tape);
+    transform:rotate(-2deg);border-left:1px dashed rgba(0,0,0,.12);border-right:1px dashed rgba(0,0,0,.12)}
+  .kicker{margin:0;font-size:.82rem;letter-spacing:.13em;text-transform:uppercase;color:var(--soft)}
+  h1{font-size:2rem;line-height:1.15;margin:.2em 0 .25em}
+  h1 .u{border-bottom:3px solid var(--red)}
+  .lede{color:var(--soft);margin:.2em 0 1em;max-width:46em}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+  @media(max-width:700px){.cols{grid-template-columns:1fr}h1{font-size:1.6rem}.sheet{padding:24px 20px}}
+  h2{font-size:1.18rem;margin:.2em 0 .5em;border-bottom:2px solid var(--ink);padding-bottom:.18em}
+  h2 .no{color:var(--red);font-style:italic;margin-right:.3em}
+  ul.check{list-style:none;padding:0;margin:0}
+  ul.check li{padding-left:1.65em;position:relative;margin:.62em 0;font-size:.97rem}
+  ul.check li::before{content:"☐";position:absolute;left:0;color:var(--red);font-weight:700}
+  .code{font-family:ui-monospace,Menlo,monospace;font-size:.8em;color:var(--red);font-weight:700}
+  .bottom{margin-top:22px;background:#fbf7ea;border:1px dashed #c9bd97;padding:14px 18px}
+  .bottom b{color:var(--red)}
+  .cta{margin-top:22px;background:var(--ink);color:#f2eee2;padding:20px 24px;transform:rotate(.2deg)}
+  .cta a{color:#ffd98a;font-weight:700}
+  .small{font-size:.85rem;color:var(--soft)}
+  .cta .small{color:#cfd6e4}
+  .printbtn{display:inline-block;margin:18px 0 0;background:var(--ink);color:#fff;border:2px solid var(--ink);
+    padding:11px 20px;font:inherit;font-weight:700;cursor:pointer;box-shadow:3px 3px 0 rgba(60,50,20,.35)}
+  @media print{
+    body{background:#fff;background-image:none}
+    .wrap{padding:0;max-width:none}
+    .sheet{box-shadow:none;transform:none;border:none;padding:6mm 4mm}
+    .sheet::before,.printbtn{display:none}
+    .cta{transform:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    @page{size:A4;margin:10mm}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+<main class="sheet">
+  <p class="kicker">Free one-pager · print it, tick it, then submit</p>
+  <h1>Before you text or send: the <span class="u">A2P + DMARC</span> checklist</h1>
+  <p class="lede">The two rejections small businesses hit most — an A2P 10DLC campaign bounced by a carrier reviewer, and business email quietly landing in spam — are usually a handful of fixable wording and DNS items. Work down both columns honestly.</p>
+
+  <div class="cols">
+    <section>
+      <h2><span class="no">A.</span>Texting customers (A2P 10DLC)</h2>
+      <ul class="check">
+        <li><strong>Legal name = EIN letter, character for character</strong> — LLC/Inc suffix included. Copy it, don’t type from memory.</li>
+        <li><strong>Real website on your own domain</strong> naming the business, with contact details a stranger can open. <span class="code">30907</span></li>
+        <li><strong>Opt-in the reviewer can open</strong> — public page or hosted screenshots, no login wall. <span class="code">30909</span></li>
+        <li><strong>Separate, unchecked, optional SMS checkbox</strong> — never pre-checked or bundled into general terms. <span class="code">30925</span></li>
+        <li><strong>Full disclosure beside it:</strong> brand, message type, frequency, “rates may apply”, STOP/HELP, privacy + terms links.</li>
+        <li><strong>Privacy policy says it plainly:</strong> mobile numbers / SMS opt-in data are never shared or sold for third-party marketing. Link the policy itself, not the homepage. <span class="code">30908</span></li>
+        <li><strong>Terms have an SMS section</strong> — program, frequency, rates, HELP contact, STOP instructions.</li>
+        <li><strong>Description + message flow are specific</strong> — who sends, who receives, what, why; every opt-in method step by step, exact wording quoted, public link pasted in. <span class="code">30886 / 30909</span></li>
+        <li><strong>Samples look real</strong> — business named, STOP included, [bracketed] variables, full HTTPS links, no bit.ly, no leftover placeholders.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2><span class="no">B.</span>Email that lands (SPF · DKIM · DMARC)</h2>
+      <ul class="check">
+        <li><strong>Exactly one SPF record</strong> on the domain — two records = permerror. Ends <code>~all</code> or <code>-all</code>, under 10 DNS lookups.</li>
+        <li><strong>Every sender is in SPF</strong> — mailbox, newsletter tool, invoicing, website forms, CRM. The forgotten sender is the usual failure.</li>
+        <li><strong>DKIM signing is ON in every service</strong> that sends as your domain, with the public key published in DNS.</li>
+        <li><strong>DMARC record exists</strong> at <code>_dmarc.yourdomain</code> — start <code>p=none</code> with <code>rua=</code> reporting, read the reports, then ramp to quarantine, then reject.</li>
+        <li><strong>Alignment:</strong> the From domain people see aligns with the SPF/DKIM domain. Sending as another domain breaks DMARC even when both “pass”.</li>
+        <li><strong>Bulk sender?</strong> (~5,000+/day to Gmail) You need SPF + DKIM + DMARC, one-click unsubscribe, and spam rate under 0.3% — Gmail/Yahoo rules since Feb 2024.</li>
+        <li><strong>Test from outside</strong> — send to a personal Gmail/Yahoo address and read “Show original”: SPF, DKIM and DMARC should all say PASS.</li>
+        <li><strong>Change one thing at a time</strong> and wait for DNS to propagate before judging the result.</li>
+      </ul>
+    </section>
+  </div>
+
+  <div class="bottom">
+    <b>Before you pay or press send:</b> fix <em>every</em> item on a rejection in one pass — each A2P resubmission is a new vetting fee (about $15 on Twilio) and a new review round. Test links logged-out, on a phone, like a reviewer would.
+  </div>
+
+  <section class="cta">
+    <p style="margin:.1em 0 .5em"><strong>Run the free checkers (about 3 minutes, nothing you type leaves the page):</strong></p>
+    <p style="margin:.3em 0">A2P readiness → <a href="https://textingpreflight.github.io/texting-preflight/">textingpreflight.github.io/texting-preflight</a><br>
+    SPF/DKIM/DMARC → <a href="https://textingpreflight.github.io/texting-preflight/inbox.html">textingpreflight.github.io/texting-preflight/inbox.html</a></p>
+    <p class="small">Disclosure: I built both free checkers; the fix kits with copy-paste templates are paid ($29 each) and linked on those pages. No checklist, checker or kit can guarantee carrier approval or inbox placement — those calls belong to reviewers and mailbox providers. Practical help, not legal/TCPA advice. — StackSprout Lab, checked January 2027.</p>
+  </section>
+</main>
+<a class="printbtn" style="text-decoration:none" href="checklist.pdf" download>Download the 1-page PDF</a> <button class="printbtn" onclick="window.print()">Print this page</button><p class="small"><a href="index.html">← A2P checker</a> · <a href="inbox.html">Email-auth checker</a> · <a href="blog/index.html">Blog</a></p>
+</div>
+</body>
+</html>
