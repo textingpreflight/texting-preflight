@@ -3,9 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DMARC p=none to p=reject: The Safe Ramp for Small Businesses — Texting Preflight</title>
-<meta name="description" content="How to move DMARC from p=none to quarantine to reject without breaking legitimate email: reporting, forgotten senders, DKIM alignment, and how long to stay at each stage.">
+<title>DMARC p=none to p=reject: Safe Ramp Guide</title>
+<meta name="description" content="Move DMARC from p=none to p=reject without breaking your own email: reporting first, alignment checks, then a staged percentage ramp.">
 <link rel="canonical" href="https://textingpreflight.github.io/texting-preflight/blog/dmarc-none-to-reject-ramp.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Texting Preflight">
+<meta property="og:title" content="DMARC p=none to p=reject: Safe Ramp Guide">
+<meta property="og:description" content="Move DMARC from p=none to p=reject without breaking your own email: reporting first, alignment checks, then a staged percentage ramp.">
+<meta property="og:url" content="https://textingpreflight.github.io/texting-preflight/blog/dmarc-none-to-reject-ramp.html">
+<meta property="og:image" content="https://textingpreflight.github.io/texting-preflight/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="DMARC p=none to p=reject: Safe Ramp Guide">
+<meta name="twitter:description" content="Move DMARC from p=none to p=reject without breaking your own email: reporting first, alignment checks, then a staged percentage ramp.">
+<meta name="twitter:image" content="https://textingpreflight.github.io/texting-preflight/og-image.jpg">
 <style>
   :root{--paper:#f7f3ea;--paper2:#fffdf7;--ink:#22304a;--ink-soft:#4a5872;--rule:#d9d2c0;--red:#b3402e;--green:#2e6b3e;--amber:#9a6a12;--tape:rgba(232,220,170,.75)}
   *{box-sizing:border-box}
@@ -43,7 +55,7 @@
 </head>
 <body>
 <div class="wrap">
-<p class="crumb"><a href="../index.html">← Texting Preflight — free A2P 10DLC readiness check</a> · <a href="index.html">Blog</a> · <a href="../inbox.html">Free SPF / DKIM / DMARC checker</a></p>
+<p class="crumb"><a href="../">← Texting Preflight — free A2P 10DLC readiness check</a> · <a href="./">Blog</a> · <a href="../inbox.html">Free SPF / DKIM / DMARC checker</a></p>
 <header>
   <p class="kicker">Email authentication · DMARC · January 2027</p>
   <h1>DMARC <span class="u">p=none to p=reject</span>, without breaking your own email</h1>
@@ -92,7 +104,7 @@
   <li><code>p=reject</code> — only after a clean quarantine; monitor closely for two weeks</li>
   <li>Keep reporting on; check alignment before any new sender goes live</li>
 </ul>
-<p>Not sure where your domain stands today? The <a href="../inbox.html">free SPF / DKIM / DMARC checker</a> reads your public DNS and shows what is present and what is missing, in about two minutes. If you also text US customers, the <a href="../index.html">free A2P 10DLC readiness check</a> covers the carrier-registration side.</p>
+<p>Not sure where your domain stands today? The <a href="../inbox.html">free SPF / DKIM / DMARC checker</a> reads your public DNS and shows what is present and what is missing, in about two minutes. If you also text US customers, the <a href="../">free A2P 10DLC readiness check</a> covers the carrier-registration side.</p>
 
 <section class="cta">
   <h2>Want the worked version?</h2>
@@ -106,7 +118,7 @@
   <ul>
     <li><a href="gmail-yahoo-sender-requirements-2027.html">Gmail &amp; Yahoo sender requirements, in plain English</a></li>
     <li><a href="a2p-10dlc-rejected-fix-checklist.html">A2P 10DLC rejected? The complete fix checklist</a></li>
-    <li><a href="../inbox.html">Free email-auth checker</a> · <a href="../index.html">Free A2P checker</a></li>
+    <li><a href="../inbox.html">Free email-auth checker</a> · <a href="../">Free A2P checker</a></li>
   </ul>
 </div>
 
@@ -114,5 +126,7 @@
   <p>Written January 2027. DMARC behaviour and receiver policy change; your providers' documentation wins. Sources: <a href="https://shieldmarc.com/resources/guides/dmarc-none-to-reject">DMARC p=none to p=reject rollout runbook (ShieldMarc)</a> · <a href="https://dmarcguardian.org/how-to-safely-move-from-dmarc-pnone-to-preject-without-breaking-legitimate-email">How to move from p=none to p=reject safely (DMARC Guardian)</a> · <a href="https://webinvolved.com/guides/dmarc-reject-rollout/">From monitoring to p=reject (WebInvolved)</a></p>
 </footer>
 </div>
+
+<nav aria-label="Site" style="max-width:880px;margin:0 auto;padding:14px 18px 34px;font-family:Georgia,serif;font-size:.92rem;color:#4a5872"><a href="../">A2P checker</a> · <a href="../inbox.html">Email-auth checker</a> · <a href="../checklist.html">Free 1-page checklist</a> · <a href="../blog/">Blog</a> · <a href="../blog/sms-opt-in-wording-a2p-10dlc.html">SMS opt-in wording</a> · <a href="../blog/one-click-unsubscribe-setup.html">One-click unsubscribe</a> · <a href="../blog/us-tools-not-in-india-yet.html">US tools not in India yet</a></nav>
 </body>
 </html>

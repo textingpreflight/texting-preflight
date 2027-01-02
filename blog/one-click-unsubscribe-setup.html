@@ -3,9 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>One-Click Unsubscribe Setup (RFC 8058): The Gmail & Yahoo Headers, Explained — Texting Preflight</title>
-<meta name="description" content="Set up one-click unsubscribe the way Gmail and Yahoo require: List-Unsubscribe and List-Unsubscribe-Post headers, DKIM coverage, the POST endpoint rules, and how to test it.">
+<title>One-Click Unsubscribe Setup (RFC 8058) Guide</title>
+<meta name="description" content="Set up RFC 8058 one-click unsubscribe: the List-Unsubscribe headers Gmail and Yahoo check, DKIM coverage and the POST endpoint rules.">
 <link rel="canonical" href="https://textingpreflight.github.io/texting-preflight/blog/one-click-unsubscribe-setup.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Texting Preflight">
+<meta property="og:title" content="One-Click Unsubscribe Setup (RFC 8058) Guide">
+<meta property="og:description" content="Set up RFC 8058 one-click unsubscribe: the List-Unsubscribe headers Gmail and Yahoo check, DKIM coverage and the POST endpoint rules.">
+<meta property="og:url" content="https://textingpreflight.github.io/texting-preflight/blog/one-click-unsubscribe-setup.html">
+<meta property="og:image" content="https://textingpreflight.github.io/texting-preflight/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="One-Click Unsubscribe Setup (RFC 8058) Guide">
+<meta name="twitter:description" content="Set up RFC 8058 one-click unsubscribe: the List-Unsubscribe headers Gmail and Yahoo check, DKIM coverage and the POST endpoint rules.">
+<meta name="twitter:image" content="https://textingpreflight.github.io/texting-preflight/og-image.jpg">
 <style>
   :root{--paper:#f7f3ea;--paper2:#fffdf7;--ink:#22304a;--ink-soft:#4a5872;--rule:#d9d2c0;--red:#b3402e;--green:#2e6b3e;--amber:#9a6a12;--tape:rgba(232,220,170,.75)}
   *{box-sizing:border-box}
@@ -43,7 +55,7 @@
 </head>
 <body>
 <div class="wrap">
-<p class="crumb"><a href="../inbox.html">← Free SPF / DKIM / DMARC checker</a> · <a href="index.html">Blog</a> · <a href="../index.html">Free A2P 10DLC readiness check</a></p>
+<p class="crumb"><a href="../inbox.html">← Free SPF / DKIM / DMARC checker</a> · <a href="./">Blog</a> · <a href="../">Free A2P 10DLC readiness check</a></p>
 <header>
   <p class="kicker">Email authentication · Sender rules · January 2027</p>
   <h1>One-click unsubscribe: the <span class="u">two headers</span> Gmail &amp; Yahoo actually check</h1>
@@ -88,7 +100,7 @@
   <li>Repeat with a Yahoo address if your list has many Yahoo/AOL readers.</li>
   <li>Also click the footer link and confirm that path works logged-out, on a phone.</li>
 </ol>
-<p>While you are in the headers, run your domain through the <a href="../inbox.html">free email-auth checker</a> — SPF, DKIM and DMARC alignment are the foundation the unsubscribe button sits on, and our <a href="dmarc-none-to-reject-ramp.html">DMARC ramp guide</a> covers tightening the policy once the basics pass. Sending texts as well as email? The <a href="../index.html">free A2P 10DLC readiness check</a> covers the carrier side.</p>
+<p>While you are in the headers, run your domain through the <a href="../inbox.html">free email-auth checker</a> — SPF, DKIM and DMARC alignment are the foundation the unsubscribe button sits on, and our <a href="dmarc-none-to-reject-ramp.html">DMARC ramp guide</a> covers tightening the policy once the basics pass. Sending texts as well as email? The <a href="../">free A2P 10DLC readiness check</a> covers the carrier side.</p>
 
 <section class="cta">
   <h2>Want the worked examples?</h2>
@@ -103,7 +115,7 @@
     <li><a href="gmail-yahoo-sender-requirements-2027.html">Gmail &amp; Yahoo sender requirements, in plain English</a></li>
     <li><a href="dmarc-none-to-reject-ramp.html">DMARC p=none to p=reject, without breaking your own email</a></li>
     <li><a href="sms-opt-in-wording-a2p-10dlc.html">SMS opt-in wording that survives A2P review</a></li>
-    <li><a href="../inbox.html">Free email-auth checker</a> · <a href="../index.html">Free A2P checker</a></li>
+    <li><a href="../inbox.html">Free email-auth checker</a> · <a href="../">Free A2P checker</a></li>
   </ul>
 </div>
 
@@ -111,5 +123,7 @@
   <p>Written January 2027 against RFC 8058 and published Gmail/Yahoo sender requirements. Requirements change; your provider's documentation wins. Practical sending help only; not legal advice.</p>
 </footer>
 </div>
+
+<nav aria-label="Site" style="max-width:880px;margin:0 auto;padding:14px 18px 34px;font-family:Georgia,serif;font-size:.92rem;color:#4a5872"><a href="../">A2P checker</a> · <a href="../inbox.html">Email-auth checker</a> · <a href="../checklist.html">Free 1-page checklist</a> · <a href="../blog/">Blog</a> · <a href="../blog/sms-opt-in-wording-a2p-10dlc.html">SMS opt-in wording</a> · <a href="../blog/one-click-unsubscribe-setup.html">One-click unsubscribe</a> · <a href="../blog/us-tools-not-in-india-yet.html">US tools not in India yet</a></nav>
 </body>
 </html>
